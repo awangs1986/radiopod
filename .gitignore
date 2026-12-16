@@ -1,0 +1,7 @@
+/radioPod.exe
+/dist/*.exe
+/smoke-profile/
+/report.txt
+/*.png
+/stations.json
+__pycache__/

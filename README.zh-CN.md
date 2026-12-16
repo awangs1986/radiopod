@@ -1,0 +1,67 @@
+# radioPod
+
+**一台从千禧年音乐黄金年代寄来的桌面电台。**
+
+[English](README.md) · [下载 Windows 免安装版](dist/radioPod-Windows.zip) · [操作指南](#滚轮与按键)
+
+<p align="center">
+  <img src="docs/mini-zh.png" width="214" alt="银色 mini 的中文主菜单">
+  <img src="docs/styles-zh.png" width="214" alt="按风格找台">
+  <img src="docs/nano-zh.png" width="160" alt="正在收听 Groove Salad 的 nano">
+</p>
+
+### A 面 · 2004 年，末班车靠窗的座位
+
+书桌上有一摞空白刻录盘。最上面那张，蓝色记号笔写了四个字，**路上听的**。
+
+白色耳机线又在外套口袋里打了结。等你解开它，窗外的唱片行已经熄了灯。晚上十一点四十七分，电台里响起一段没听过的贝斯。你赶上半段副歌，主持人报歌名的时候，公交车正好报站。
+
+第二天晚上，你提前十分钟打开了收音机。
+
+**radioPod** 把这段记忆装进了今天的 Windows 桌面。转一转滚轮，听听别处刚刚开始的清晨，或是一间还亮着灯的深夜直播室。每个电台都像一张专辑，有一幅根据直播地址在本地绘制的封面。忘了台名也没关系，你也许还记得那轮橘色的太阳，和它下面一排薄荷绿的波浪。
+
+### B 面 · 给今晚挑一个台
+
+1. 下载 [Windows 免安装版](dist/radioPod-Windows.zip)，解压后双击 **radioPod.exe**。程序未签名，面向装有 .NET Framework 4.8 和 Windows Media Player 旧版组件的 Windows 10 / 11 x64。
+2. **第一次启动默认英文。右键机身，选择「简体中文」**。托盘图标的右键菜单也能切换。选一次就会记住，直到你主动改回 English。切换语言不中断播放，台名保留电台提供的原文。
+3. 点「搜索电台」，输入 **Groove Salad**，选一个 MP3 版本。也可以打开「随机漫游」，让电台替你决定下一首。把鼠标停在被截短的台名上能看到全名。
+4. 喜欢就按 **F**。右键选择「隐藏到托盘」，音乐会继续放。单击 Windows 通知区域里的小播放器，就能把它叫回来。
+
+<p align="center">
+  <img src="docs/ipod.png" width="256" alt="大屏 iPod">
+  <img src="docs/dark.png" width="190" alt="深灰色 mini">
+  <img src="docs/playing-zh.png" width="190" alt="中文播放页和电台封面">
+</p>
+
+### 滚轮与按键
+
+| 想做什么 | 在机身上操作 | 键盘 |
+| --- | --- | --- |
+| 浏览 | 沿圆环拖动、滚动鼠标滚轮或点击列表 | ↑ ↓、Page Up / Page Down |
+| 进入或选台 | 按中心键或点屏幕列表 | Enter 或 → |
+| 返回 | 按 MENU 或点左上角 | Esc，列表里也可用 ← |
+| 换台 | 按圆环左右键 | 播放页 ← → |
+| 调音量 | 在播放页转动滚轮或点音量条 | 播放页 ↑ ↓ |
+| 停播或重新接通 | 按圆环下方的播放／暂停键 | 空格或播放页 Enter |
+| 收藏或更改分类 | 点星标或风格名称 | 播放页 F 或 G |
+
+重新接通时会跟上直播进度。搜索框里，左右键、空格和退格用于编辑文字，上下键选择结果，Enter 收听。
+
+### 三种机身，同一本收藏册
+
+右键即可换款。**iPod** 屏幕最宽，默认的 **iPod mini** 有圆弧铝壳，**iPod nano** 适合留在桌面窄窄的一角。后两款的外形参考[苹果的第二代 mini 和初代 nano](https://support.apple.com/zh-cn/103823)，都保留了 radioPod 的彩色屏幕和电台封面。
+
+拖动外壳就能移动窗口，也可以按住 Shift 左拖或用鼠标中键拖动。右键可选「始终置顶」和「深灰机身」。下次启动恢复默认外观，语言和收藏会保留。
+
+### 唱片内页
+
+- **目录**　内置 2026 年 12 月 16 日的 [Radio Browser](https://www.radio-browser.info/) 快照，共 **63,029 条不同的直播地址**。同一个台的不同码率可能分列。32,708 条按标签、台名和地址推断了分类，30,321 条待标注。分类有误时可以按 G 修改。
+- **联网**　浏览目录和绘制封面都能离线完成。选台后会连接电台运营方，部分地址使用明文 HTTP。电台可能停播、限制地区或需要其他解码器，连接失败时可以改选其他码率或 MP3 版本。节目内容归相应运营方所有。
+- **本地文件**　语言写入 `%LOCALAPPDATA%\radioPod\language.txt`，收藏和分类写入同目录的 `library.tsv`。新目录还没有收藏文件时，程序会读取旧版 DialPod 的收藏，首次编辑后在新目录保存副本。
+- **制作**　使用 C# WinForms、GDI+ 和 Windows 系统媒体组件，无内嵌浏览器，也不持续刷新动画。滚轮算法移植自 Tanner Villarete 的 [iPod.js](https://github.com/tvillarete/ipod-classic-js/tree/master/app/components/ClickWheel)，保留[原 MIT 许可](LICENSE.ipod-js)。本项目独立开发，与 Apple 无隶属关系。
+
+### 构建与更新目录
+
+在 Windows x64 上运行仓库根目录的 `build.cmd`，脚本会调用 .NET Framework 编译器，把 `stations.gz` 嵌入程序。在可写的测试目录里运行 `radioPod.exe --smoke` 可静音检查界面和播放，约 40 秒后自动退出。截图、独立测试配置和 `report.txt` 会保存在该目录。
+
+如需更新目录，将 [Radio Browser API](https://docs.radio-browser.info/) 的 `/json/stations/search?hidebroken=true&order=clickcount&reverse=true&limit=90000` 返回值保存为 `stations.json`，用 Python 3 运行 `python catalog.py stations.json`，再重新构建。导入时保留非 HLS 的 MP3、AAC、AAC+ 和 WMA 流，并按解析后的网址去重。

@@ -1,0 +1,3 @@
+@echo off
+cd /d "%~dp0"
+"%WINDIR%\Microsoft.NET\Framework64\v4.0.30319\csc.exe" /nologo /target:winexe /optimize+ /codepage:65001 /resource:stations.gz /resource:LICENSE.ipod-js /out:radioPod.exe src\Pod.cs src\Body.cs src\Language.cs

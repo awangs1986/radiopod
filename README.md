@@ -1,0 +1,67 @@
+# radioPod
+
+**A little desktop radio from the golden age of the 2000s.**<br>
+**一台从千禧年音乐黄金年代寄来的桌面电台。**
+
+[简体中文](README.zh-CN.md) · [Windows download](dist/radioPod-Windows.zip) · [Controls](#the-click-wheel)
+
+<p align="center">
+  <img src="docs/ipod.png" width="256" alt="radioPod in the full-size silver case">
+  <img src="docs/dark.png" width="190" alt="Graphite mini with the English menu">
+  <img src="docs/nanoplay.png" width="142" alt="A slim nano tuned to Groove Salad">
+</p>
+
+### Side A · 2004, the last bus home
+
+There’s a spindle of blank CDs on the desk. Someone has written *For the ride home* on the top one in blue marker. A pair of white earphones is slowly tying itself into a knot in your coat pocket.
+
+At 11:47 the DJ plays something you’ve never heard. You catch the bass line, half the chorus, and the last two syllables of the singer’s name. The next night, you tune in early.
+
+**radioPod** is a present-day Windows player built around that small ritual. Turn the wheel, pick a city’s late shift or somebody else’s Sunday morning, and come in halfway through a song. Each station lives on the dial as an album. Its sleeve is drawn locally from the stream address, so a familiar sunset or a row of mint-green waves can lead you back to a station whose name you forgot.
+
+### Side B · Your first three minutes
+
+1. Download the [portable Windows build](dist/radioPod-Windows.zip), extract it and open **radioPod.exe**. The unsigned build targets Windows 10/11 x64 with .NET Framework 4.8 and Windows Media Player Legacy.
+2. Open **Search**, type **Groove Salad**, then choose an MP3 stream. Or open **Shuffle** for a new list of stations. Hover over a shortened name to read it in full.
+3. Press **F** when you hear something worth finding again. Right-click the case and choose **Hide to tray** to keep listening. A click on the tiny player in the notification area brings it back.
+
+<p align="center">
+  <img src="docs/styles.png" width="200" alt="Browse by genre">
+  <img src="docs/find.png" width="200" alt="Search for Groove Salad">
+  <img src="docs/playing.png" width="200" alt="Live stream with a locally drawn sleeve">
+</p>
+
+**English is the first-run language.** Right-click the case or tray icon and choose **简体中文** or **English**. The interface changes while the station keeps playing. Your choice survives a restart. Broadcasters keep their original station names.
+
+### The click wheel
+
+| To… | On the player | Keyboard |
+| --- | --- | --- |
+| Browse | Drag around the wheel, scroll or click a row | ↑ ↓, Page Up / Page Down |
+| Select | Center button or screen row | Enter or → |
+| Go back | MENU or the top-left arrow | Esc, or ← in a list |
+| Change station | Left or right wheel button | ← → while listening |
+| Change volume | Turn the wheel or click the volume bar | ↑ ↓ while listening |
+| Stop or reconnect | Bottom wheel button | Space, or Enter on Now Playing |
+| Save a station or edit its genre | Click the star or genre | F or G on Now Playing |
+
+Live radio resumes at the current broadcast. In Search, the arrow keys ← →, Space and Backspace edit the query. Use ↑ ↓ to pick a result and Enter to listen.
+
+### Three cases, one library
+
+Right-click to switch cases mid-song. **iPod** has the widest display, **iPod mini** opens by default with rounded aluminum sides, and **iPod nano** takes up a narrow strip of desktop. The latter two draw on the [second-generation mini and first-generation nano](https://support.apple.com/en-us/103823). The color display and artwork are radioPod’s own interpretation.
+
+Drag the case to move it, or use Shift-drag or the middle mouse button. **Graphite** darkens the case. **Always on top** keeps it above ordinary windows. These appearance choices reset on launch.
+
+### Liner notes
+
+- **Directory** — The December 16, 2026 [Radio Browser](https://www.radio-browser.info/) snapshot contains **63,029 distinct stream addresses**. Multiple bitrates can represent one station. Of those entries, 32,708 have a suggested category and 30,321 are unclassified. Press G to correct a genre locally.
+- **Connections** — Browsing and artwork work offline. Tuning in connects to the broadcaster, sometimes over unencrypted HTTP. Streams can go offline, be region-limited or require a different decoder. Try another bitrate or an MP3 stream. Programming belongs to the broadcasters.
+- **Storage** — Language and library live in `%LOCALAPPDATA%\radioPod\language.txt` and `library.tsv`. When no new library exists, radioPod reads the earlier DialPod library. Your first edit saves a copy in the new folder.
+- **Under the hood** — C# WinForms, GDI+ and the Windows media component. No embedded browser or continuous animation loop. The wheel math is adapted from [iPod.js](https://github.com/tvillarete/ipod-classic-js/tree/master/app/components/ClickWheel) by Tanner Villarete under its [MIT license](LICENSE.ipod-js). This is an independent project, unaffiliated with Apple.
+
+### Build and refresh
+
+Run `build.cmd` in the repository root on Windows x64. It uses the .NET Framework compiler and embeds `stations.gz`. Run `radioPod.exe --smoke` in a writable test folder for a muted playback and UI check. It saves screenshots, a temporary profile and `report.txt` there, then closes after about 40 seconds.
+
+To refresh the directory, save a [Radio Browser API](https://docs.radio-browser.info/) response from `/json/stations/search?hidebroken=true&order=clickcount&reverse=true&limit=90000` as `stations.json`. Run `python catalog.py stations.json` with Python 3, then rebuild. The importer keeps non-HLS MP3, AAC, AAC+ and WMA streams and deduplicates resolved URLs.
