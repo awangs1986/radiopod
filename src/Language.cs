@@ -7,7 +7,7 @@ partial class Pod {
  // The original Chinese keys also appear in saved genre overrides.
  // Translate at display time so switching language never changes the current queue.
  static readonly Dictionary<string,string> English = new Dictionary<string,string>{
-  {"音乐风格","Genres"},{"全部电台","All Stations"},{"搜索电台","Search"},
+  {"音乐风格","Genres"},{"国家/地区","Countries"},{"语言","Languages"},{"全部电台","All Stations"},{"搜索电台","Search"},
   {"我的收藏","Favorites"},{"随机漫游","Shuffle"},{"正在播放","Now Playing"},
   {"搜索","Search"},{"选择电台","Tune in"},{"更改分类","Edit Genre"},
   {"无结果","No results"},{"输入台名","Type a name"},{"暂无收藏","No favorites"},{"已收藏","Saved"},{"收藏","Save"},
@@ -27,6 +27,8 @@ partial class Pod {
  readonly ToolStripMenuItem enItem=new ToolStripMenuItem("English");
  readonly ToolStripMenuItem zhItem=new ToolStripMenuItem("简体中文");
  string L(string key){
+  StationGroup group;
+  if(groupNames.TryGetValue(key,out group))return chinese?group.ChineseName:group.EnglishName;
   string value;
   return !chinese && English.TryGetValue(key,out value)?value:key;
  }

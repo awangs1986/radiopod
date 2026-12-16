@@ -1,0 +1,388 @@
+region	AD	Andorra	安道尔
+region	AE	United Arab Emirates	阿拉伯联合酋长国
+region	AF	Afghanistan	阿富汗
+region	AG	Antigua & Barbuda	安提瓜和巴布达
+region	AI	Anguilla	安圭拉
+region	AL	Albania	阿尔巴尼亚
+region	AM	Armenia	亚美尼亚
+region	AO	Angola	安哥拉
+region	AQ	Antarctica	南极洲
+region	AR	Argentina	阿根廷
+region	AS	American Samoa	美属萨摩亚
+region	AT	Austria	奥地利
+region	AU	Australia	澳大利亚
+region	AW	Aruba	阿鲁巴
+region	AZ	Azerbaijan	阿塞拜疆
+region	BA	Bosnia & Herzegovina	波斯尼亚和黑塞哥维那
+region	BB	Barbados	巴巴多斯
+region	BD	Bangladesh	孟加拉国
+region	BE	Belgium	比利时
+region	BF	Burkina Faso	布基纳法索
+region	BG	Bulgaria	保加利亚
+region	BH	Bahrain	巴林
+region	BI	Burundi	布隆迪
+region	BJ	Benin	贝宁
+region	BM	Bermuda	百慕大
+region	BN	Brunei	文莱
+region	BO	Bolivia	玻利维亚
+region	BQ	Caribbean Netherlands	荷属加勒比区
+region	BR	Brazil	巴西
+region	BS	Bahamas	巴哈马
+region	BT	Bhutan	不丹
+region	BW	Botswana	博茨瓦纳
+region	BY	Belarus	白俄罗斯
+region	BZ	Belize	伯利兹
+region	CA	Canada	加拿大
+region	CC	Cocos (Keeling) Islands	科科斯（基林）群岛
+region	CD	Congo - Kinshasa	刚果（金）
+region	CF	Central African Republic	中非共和国
+region	CG	Congo - Brazzaville	刚果（布）
+region	CH	Switzerland	瑞士
+region	CI	Côte d’Ivoire	科特迪瓦
+region	CK	Cook Islands	库克群岛
+region	CL	Chile	智利
+region	CM	Cameroon	喀麦隆
+region	CN	China	中国
+region	CO	Colombia	哥伦比亚
+region	CR	Costa Rica	哥斯达黎加
+region	CU	Cuba	古巴
+region	CV	Cape Verde	佛得角
+region	CW	Curaçao	库拉索
+region	CX	Christmas Island	圣诞岛
+region	CY	Cyprus	塞浦路斯
+region	CZ	Czechia	捷克
+region	DE	Germany	德国
+region	DJ	Djibouti	吉布提
+region	DK	Denmark	丹麦
+region	DM	Dominica	多米尼克
+region	DO	Dominican Republic	多米尼加共和国
+region	DZ	Algeria	阿尔及利亚
+region	EC	Ecuador	厄瓜多尔
+region	EE	Estonia	爱沙尼亚
+region	EG	Egypt	埃及
+region	ER	Eritrea	厄立特里亚
+region	ES	Spain	西班牙
+region	ET	Ethiopia	埃塞俄比亚
+region	FI	Finland	芬兰
+region	FJ	Fiji	斐济
+region	FK	Falkland Islands	福克兰群岛
+region	FO	Faroe Islands	法罗群岛
+region	FR	France	法国
+region	GA	Gabon	加蓬
+region	GB	United Kingdom	英国
+region	GD	Grenada	格林纳达
+region	GE	Georgia	格鲁吉亚
+region	GF	French Guiana	法属圭亚那
+region	GG	Guernsey	根西岛
+region	GH	Ghana	加纳
+region	GI	Gibraltar	直布罗陀
+region	GL	Greenland	格陵兰
+region	GM	Gambia	冈比亚
+region	GN	Guinea	几内亚
+region	GP	Guadeloupe	瓜德罗普
+region	GR	Greece	希腊
+region	GT	Guatemala	危地马拉
+region	GU	Guam	关岛
+region	GW	Guinea-Bissau	几内亚比绍
+region	GY	Guyana	圭亚那
+region	HK	Hong Kong SAR China	中国香港特别行政区
+region	HN	Honduras	洪都拉斯
+region	HR	Croatia	克罗地亚
+region	HT	Haiti	海地
+region	HU	Hungary	匈牙利
+region	ID	Indonesia	印度尼西亚
+region	IE	Ireland	爱尔兰
+region	IL	Israel	以色列
+region	IM	Isle of Man	马恩岛
+region	IN	India	印度
+region	IO	British Indian Ocean Territory	英属印度洋领地
+region	IQ	Iraq	伊拉克
+region	IR	Iran	伊朗
+region	IS	Iceland	冰岛
+region	IT	Italy	意大利
+region	JE	Jersey	泽西岛
+region	JM	Jamaica	牙买加
+region	JO	Jordan	约旦
+region	JP	Japan	日本
+region	KE	Kenya	肯尼亚
+region	KG	Kyrgyzstan	吉尔吉斯斯坦
+region	KH	Cambodia	柬埔寨
+region	KI	Kiribati	基里巴斯
+region	KM	Comoros	科摩罗
+region	KN	St. Kitts & Nevis	圣基茨和尼维斯
+region	KP	North Korea	朝鲜
+region	KR	South Korea	韩国
+region	KW	Kuwait	科威特
+region	KY	Cayman Islands	开曼群岛
+region	KZ	Kazakhstan	哈萨克斯坦
+region	LA	Laos	老挝
+region	LB	Lebanon	黎巴嫩
+region	LC	St. Lucia	圣卢西亚
+region	LI	Liechtenstein	列支敦士登
+region	LK	Sri Lanka	斯里兰卡
+region	LR	Liberia	利比里亚
+region	LS	Lesotho	莱索托
+region	LT	Lithuania	立陶宛
+region	LU	Luxembourg	卢森堡
+region	LV	Latvia	拉脱维亚
+region	LY	Libya	利比亚
+region	MA	Morocco	摩洛哥
+region	MC	Monaco	摩纳哥
+region	MD	Moldova	摩尔多瓦
+region	ME	Montenegro	黑山
+region	MG	Madagascar	马达加斯加
+region	MH	Marshall Islands	马绍尔群岛
+region	MK	North Macedonia	北马其顿
+region	ML	Mali	马里
+region	MM	Myanmar (Burma)	缅甸
+region	MN	Mongolia	蒙古
+region	MO	Macao SAR China	中国澳门特别行政区
+region	MQ	Martinique	马提尼克
+region	MR	Mauritania	毛里塔尼亚
+region	MS	Montserrat	蒙特塞拉特
+region	MT	Malta	马耳他
+region	MU	Mauritius	毛里求斯
+region	MV	Maldives	马尔代夫
+region	MW	Malawi	马拉维
+region	MX	Mexico	墨西哥
+region	MY	Malaysia	马来西亚
+region	MZ	Mozambique	莫桑比克
+region	NA	Namibia	纳米比亚
+region	NC	New Caledonia	新喀里多尼亚
+region	NE	Niger	尼日尔
+region	NG	Nigeria	尼日利亚
+region	NI	Nicaragua	尼加拉瓜
+region	NL	Netherlands	荷兰
+region	NO	Norway	挪威
+region	NP	Nepal	尼泊尔
+region	NR	Nauru	瑙鲁
+region	NU	Niue	纽埃
+region	NZ	New Zealand	新西兰
+region	OM	Oman	阿曼
+region	PA	Panama	巴拿马
+region	PE	Peru	秘鲁
+region	PF	French Polynesia	法属波利尼西亚
+region	PG	Papua New Guinea	巴布亚新几内亚
+region	PH	Philippines	菲律宾
+region	PK	Pakistan	巴基斯坦
+region	PL	Poland	波兰
+region	PM	St. Pierre & Miquelon	圣皮埃尔和密克隆群岛
+region	PR	Puerto Rico	波多黎各
+region	PS	Palestinian Territories	巴勒斯坦领土
+region	PT	Portugal	葡萄牙
+region	PW	Palau	帕劳
+region	PY	Paraguay	巴拉圭
+region	QA	Qatar	卡塔尔
+region	RE	Réunion	留尼汪
+region	RO	Romania	罗马尼亚
+region	RS	Serbia	塞尔维亚
+region	RU	Russia	俄罗斯
+region	RW	Rwanda	卢旺达
+region	SA	Saudi Arabia	沙特阿拉伯
+region	SC	Seychelles	塞舌尔
+region	SD	Sudan	苏丹
+region	SE	Sweden	瑞典
+region	SG	Singapore	新加坡
+region	SH	St. Helena	圣赫勒拿
+region	SI	Slovenia	斯洛文尼亚
+region	SK	Slovakia	斯洛伐克
+region	SL	Sierra Leone	塞拉利昂
+region	SM	San Marino	圣马力诺
+region	SN	Senegal	塞内加尔
+region	SO	Somalia	索马里
+region	SR	Suriname	苏里南
+region	SS	South Sudan	南苏丹
+region	SV	El Salvador	萨尔瓦多
+region	SX	Sint Maarten	荷属圣马丁
+region	SY	Syria	叙利亚
+region	SZ	Eswatini	斯威士兰
+region	TC	Turks & Caicos Islands	特克斯和凯科斯群岛
+region	TD	Chad	乍得
+region	TF	French Southern Territories	法属南部领地
+region	TG	Togo	多哥
+region	TH	Thailand	泰国
+region	TJ	Tajikistan	塔吉克斯坦
+region	TM	Turkmenistan	土库曼斯坦
+region	TN	Tunisia	突尼斯
+region	TO	Tonga	汤加
+region	TR	Türkiye	土耳其
+region	TT	Trinidad & Tobago	特立尼达和多巴哥
+region	TV	Tuvalu	图瓦卢
+region	TW	Taiwan	台湾
+region	TZ	Tanzania	坦桑尼亚
+region	UA	Ukraine	乌克兰
+region	UG	Uganda	乌干达
+region	UM	U.S. Outlying Islands	美国本土外小岛屿
+region	UN	United Nations	联合国
+region	US	United States	美国
+region	UY	Uruguay	乌拉圭
+region	UZ	Uzbekistan	乌兹别克斯坦
+region	VA	Vatican City	梵蒂冈
+region	VC	St. Vincent & Grenadines	圣文森特和格林纳丁斯
+region	VE	Venezuela	委内瑞拉
+region	VG	British Virgin Islands	英属维尔京群岛
+region	VI	U.S. Virgin Islands	美属维尔京群岛
+region	VN	Vietnam	越南
+region	VU	Vanuatu	瓦努阿图
+region	WF	Wallis & Futuna	瓦利斯和富图纳
+region	WS	Samoa	萨摩亚
+region	XK	Kosovo	科索沃
+region	YE	Yemen	也门
+region	YT	Mayotte	马约特
+region	ZA	South Africa	南非
+region	ZM	Zambia	赞比亚
+region	ZW	Zimbabwe	津巴布韦
+language	af	Afrikaans	南非荷兰语
+language	ak	Akan	阿肯语
+language	am	Amharic	阿姆哈拉语
+language	ar	Arabic	阿拉伯语
+language	as	Assamese	阿萨姆语
+language	ast	Asturian	阿斯图里亚斯语
+language	ay	Aymara	艾马拉语
+language	az	Azerbaijani	阿塞拜疆语
+language	ba	Bashkir	巴什基尔语
+language	be	Belarusian	白俄罗斯语
+language	bg	Bulgarian	保加利亚语
+language	bho	Bhojpuri	博杰普尔语
+language	bi	Bislama	比斯拉马语
+language	bm	Bambara	班巴拉语
+language	bn	Bangla	孟加拉语
+language	bo	Tibetan	藏语
+language	br	Breton	布列塔尼语
+language	bs	Bosnian	波斯尼亚语
+language	ca	Catalan	加泰罗尼亚语
+language	ch	Chamorro	查莫罗语
+language	cnr	Montenegrin	塞尔维亚语（黑山）
+language	co	Corsican	科西嘉语
+language	cr	Cree	克里语
+language	crs	Seselwa Creole French	塞舌尔克里奥尔语
+language	cs	Czech	捷克语
+language	cy	Welsh	威尔士语
+language	da	Danish	丹麦语
+language	de	German	德语
+language	dsb	Lower Sorbian	下索布语
+language	el	Greek	希腊语
+language	en	English	英语
+language	eo	Esperanto	世界语
+language	es	Spanish	西班牙语
+language	et	Estonian	爱沙尼亚语
+language	eu	Basque	巴斯克语
+language	fa	Persian	波斯语
+language	ff	Fula	富拉语
+language	fi	Finnish	芬兰语
+language	fil	Filipino	菲律宾语
+language	fj	Fijian	斐济语
+language	fo	Faroese	法罗语
+language	fr	French	法语
+language	ga	Irish	爱尔兰语
+language	gd	Scottish Gaelic	苏格兰盖尔语
+language	gl	Galician	加利西亚语
+language	gn	Guarani	瓜拉尼语
+language	grc	Ancient Greek	古希腊语
+language	gsw	Swiss German	瑞士德语
+language	gu	Gujarati	古吉拉特语
+language	ha	Hausa	豪萨语
+language	hak	Hakka Chinese	客家语
+language	he	Hebrew	希伯来语
+language	hi	Hindi	印地语
+language	hr	Croatian	克罗地亚语
+language	hsb	Upper Sorbian	上索布语
+language	ht	Haitian Creole	海地克里奥尔语
+language	hu	Hungarian	匈牙利语
+language	hy	Armenian	亚美尼亚语
+language	id	Indonesian	印度尼西亚语
+language	ig	Igbo	伊博语
+language	is	Icelandic	冰岛语
+language	it	Italian	意大利语
+language	ja	Japanese	日语
+language	jv	Javanese	爪哇语
+language	ka	Georgian	格鲁吉亚语
+language	ki	Kikuyu	吉库尤语
+language	kk	Kazakh	哈萨克语
+language	kl	Kalaallisut	格陵兰语
+language	km	Khmer	高棉语
+language	kn	Kannada	卡纳达语
+language	ko	Korean	韩语
+language	ks	Kashmiri	克什米尔语
+language	ku	Kurdish	库尔德语
+language	kv	Komi	科米语
+language	la	Latin	拉丁语
+language	lb	Luxembourgish	卢森堡语
+language	lg	Ganda	卢干达语
+language	ln	Lingala	林加拉语
+language	lo	Lao	老挝语
+language	lt	Lithuanian	立陶宛语
+language	lv	Latvian	拉脱维亚语
+language	mg	Malagasy	马拉加斯语
+language	mi	Māori	毛利语
+language	mk	Macedonian	马其顿语
+language	ml	Malayalam	马拉雅拉姆语
+language	mn	Mongolian	蒙古语
+language	mr	Marathi	马拉地语
+language	ms	Malay	马来语
+language	mt	Maltese	马耳他语
+language	my	Burmese	缅甸语
+language	nan	Min Nan Chinese	闽南语
+language	nd	North Ndebele	北恩德贝勒语
+language	nds	Low German	低地德语
+language	ne	Nepali	尼泊尔语
+language	nl	Dutch	荷兰语
+language	no	Norwegian	挪威语
+language	nv	Navajo	纳瓦霍语
+language	ny	Nyanja	齐切瓦语
+language	oc	Occitan	奥克语
+language	oj	Ojibwa	奥吉布瓦语
+language	om	Oromo	奥罗莫语
+language	pa	Punjabi	旁遮普语
+language	pi	Pali	巴利语
+language	pl	Polish	波兰语
+language	prs	Dari	达里语
+language	ps	Pashto	普什图语
+language	pt	Portuguese	葡萄牙语
+language	qu	Quechua	克丘亚语
+language	rm	Romansh	罗曼什语
+language	ro	Romanian	罗马尼亚语
+language	ru	Russian	俄语
+language	rup	Aromanian	阿罗马尼亚语
+language	rw	Kinyarwanda	卢旺达语
+language	sa	Sanskrit	梵语
+language	sc	Sardinian	萨丁语
+language	sd	Sindhi	信德语
+language	si	Sinhala	僧伽罗语
+language	sk	Slovak	斯洛伐克语
+language	sl	Slovenian	斯洛文尼亚语
+language	sm	Samoan	萨摩亚语
+language	sn	Shona	绍纳语
+language	so	Somali	索马里语
+language	sq	Albanian	阿尔巴尼亚语
+language	sr	Serbian	塞尔维亚语
+language	sv	Swedish	瑞典语
+language	sw	Swahili	斯瓦希里语
+language	ta	Tamil	泰米尔语
+language	te	Telugu	泰卢固语
+language	tg	Tajik	塔吉克语
+language	th	Thai	泰语
+language	ti	Tigrinya	提格利尼亚语
+language	tk	Turkmen	土库曼语
+language	tl	Filipino	菲律宾语
+language	tn	Tswana	茨瓦纳语
+language	to	Tongan	汤加语
+language	tr	Turkish	土耳其语
+language	tt	Tatar	鞑靼语
+language	tw	Akan	阿肯语
+language	ty	Tahitian	塔希提语
+language	ug	Uyghur	维吾尔语
+language	uk	Ukrainian	乌克兰语
+language	ur	Urdu	乌尔都语
+language	uz	Uzbek	乌兹别克语
+language	vi	Vietnamese	越南语
+language	wo	Wolof	沃洛夫语
+language	xh	Xhosa	科萨语
+language	yi	Yiddish	意第绪语
+language	yo	Yoruba	约鲁巴语
+language	yue	Cantonese	粤语
+language	zh	Chinese	中文
+language	zu	Zulu	祖鲁语
+language	bar	Bavarian	巴伐利亚语
+language	rue	Rusyn	卢森尼亚语
+language	swg	Swabian	施瓦本语

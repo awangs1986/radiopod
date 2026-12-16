@@ -44,3 +44,6 @@ with gzip.open('stations.gz','wt',encoding='utf8') as f:
    counts[style]+=1
    print(name,style,x['countrycode'] or '--',x['codec'],str(x['bitrate']),url,sep='\t',file=f)
 print(len(seen),counts)
+
+from browse import build
+build(sys.argv[1:])

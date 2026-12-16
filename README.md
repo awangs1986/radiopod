@@ -33,6 +33,17 @@ At 11:47 the DJ plays something you’ve never heard. You catch the bass line, h
 
 **English is the first-run language.** Right-click the case or tray icon and choose **简体中文** or **English**. The interface changes while the station keeps playing. Your choice survives a restart. Broadcasters keep their original station names.
 
+### Where is the music coming from?
+
+Open **Countries** to browse by the station’s listed country or region, or **Languages** to follow a language across borders. These menus are independent of the interface language. Scroll down the home menu to reach Search and Favorites.
+
+<p align="center">
+  <img src="docs/countries.png" width="200" alt="Browse by country or region">
+  <img src="docs/languages.png" width="200" alt="Browse by broadcast language">
+</p>
+
+The directory lists **233 countries and regions** and **149 languages**. Larger groups come first. The number below the artwork counts streams in the highlighted group. A multilingual station can appear in several lists. Missing or unrecognized metadata goes under **Unknown** at the end. The language comes from station metadata and may vary by programme.
+
 ### The click wheel
 
 | To… | On the player | Keyboard |
@@ -62,6 +73,8 @@ Drag the case to move it, or use Shift-drag or the middle mouse button. **Graphi
 
 ### Build and refresh
 
-Run `build.cmd` in the repository root on Windows x64. It uses the .NET Framework compiler and embeds `stations.gz`. Run `radioPod.exe --smoke` in a writable test folder for a muted playback and UI check. It saves screenshots, a temporary profile and `report.txt` there, then closes after about 40 seconds.
+Run `build.cmd` in the repository root on Windows x64. It uses the .NET Framework compiler and embeds `stations.gz` and `browse.gz`. Run `radioPod.exe --smoke` in a writable test folder for a muted playback and UI check. It saves screenshots, a temporary profile and `report.txt` there, then closes after about 40 seconds.
 
 To refresh the directory, save a [Radio Browser API](https://docs.radio-browser.info/) response from `/json/stations/search?hidebroken=true&order=clickcount&reverse=true&limit=90000` as `stations.json`. Run `python catalog.py stations.json` with Python 3, then rebuild. The importer keeps non-HLS MP3, AAC, AAC+ and WMA streams and deduplicates resolved URLs.
+
+The catalog tool also runs `browse.py` to build the matching country and language index. Keep both archives together. To rebuild the index alone with the same source export, run `python browse.py stations.json`. Bilingual labels in `locales.tsv` are based on Intl.DisplayNames with additional translations.

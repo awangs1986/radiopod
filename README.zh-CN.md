@@ -33,6 +33,18 @@
   <img src="docs/playing-zh.png" width="190" alt="中文播放页和电台封面">
 </p>
 
+### 从哪里播来，用什么语言
+
+在主菜单选 **国家/地区**，可以按电台登记的所在地找台。选 **语言**，可以跨地区收听同一种语言。这里的语言指电台标注的播出语言，切换软件界面语言仍在右键菜单。继续往下滚动，就能找到搜索和收藏。
+
+<p align="center">
+  <img src="docs/countries-zh.png" width="200" alt="选择国家或地区">
+  <img src="docs/languages-zh.png" width="200" alt="选择播出语言">
+  <img src="docs/languages-stations.png" width="200" alt="中文电台列表">
+</p>
+
+目录涵盖 **233 个国家和地区、149 种语言**。分类按直播流数量从多到少排列，封面下方显示当前分类的条数。多语电台会出现在多个列表，资料缺失或无法识别的归到末尾的「未标注」。不同节目时段的实际语言可能变化。
+
 ### 滚轮与按键
 
 | 想做什么 | 在机身上操作 | 键盘 |
@@ -62,6 +74,8 @@
 
 ### 构建与更新目录
 
-在 Windows x64 上运行仓库根目录的 `build.cmd`，脚本会调用 .NET Framework 编译器，把 `stations.gz` 嵌入程序。在可写的测试目录里运行 `radioPod.exe --smoke` 可静音检查界面和播放，约 40 秒后自动退出。截图、独立测试配置和 `report.txt` 会保存在该目录。
+在 Windows x64 上运行仓库根目录的 `build.cmd`，脚本会调用 .NET Framework 编译器，把 `stations.gz` 和 `browse.gz` 嵌入程序。在可写的测试目录里运行 `radioPod.exe --smoke` 可静音检查界面和播放，约 40 秒后自动退出。截图、独立测试配置和 `report.txt` 会保存在该目录。
 
 如需更新目录，将 [Radio Browser API](https://docs.radio-browser.info/) 的 `/json/stations/search?hidebroken=true&order=clickcount&reverse=true&limit=90000` 返回值保存为 `stations.json`，用 Python 3 运行 `python catalog.py stations.json`，再重新构建。导入时保留非 HLS 的 MP3、AAC、AAC+ 和 WMA 流，并按解析后的网址去重。
+
+目录脚本会调用 `browse.py` 生成国家和语言索引，两个压缩文件需要配套使用。若只想从同一份原始数据重建索引，运行 `python browse.py stations.json` 即可。`locales.tsv` 的双语名称来自 Intl.DisplayNames 和手工补译。

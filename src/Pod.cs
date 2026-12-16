@@ -17,6 +17,7 @@ partial class Pod : Form {
  }
  class Page {
   public string title; public int[] ids; public string[] labels; public int index,offset;
+  public StationGroup[] groups;
   public Action<int> action;
   public int Count {get{return ids==null?labels.Length:ids.Length;}}
  }
@@ -68,14 +69,15 @@ partial class Pod : Form {
  void MenuPage(string title,string[] titles,Action<int> action){Push(new Page{title=title,labels=titles,action=action});}
  void Albums(string title,IEnumerable<int> ids){Push(new Page{title=title,ids=ids.ToArray(),action=k=>{queue=page.ids;track=k;Play();}});}
  void Home(){
-  MenuPage("radioPod",new[]{"音乐风格","全部电台","搜索电台","我的收藏","随机漫游","正在播放"},k=>{
+  MenuPage("radioPod",new[]{"音乐风格","国家/地区","语言","全部电台","搜索电台","我的收藏","随机漫游","正在播放"},k=>{
    if(k==0){var groups=All().GroupBy(i=>genre[i]).OrderBy(g=>styles[g.Key].StartsWith("其他")).ThenByDescending(g=>g.Count()).ToArray();
     MenuPage("音乐风格",groups.Select(g=>styles[g.Key]+"   "+g.Count()).ToArray(),j=>Albums(styles[groups[j].Key],All().Where(i=>genre[i]==groups[j].Key)));}
-   if(k==1)Albums("全部电台",All());
-   if(k==2){search.Clear();Albums("搜索",new int[0]);}
-   if(k==3)Albums("我的收藏",All().Where(i=>stars.Contains(Url(i))));
-   if(k==4){var rng=new Random();Albums("随机漫游",Enumerable.Range(0,120).Select(i=>rng.Next(names.Length)).Distinct());}
-   if(k==5){if(current>=0){now=true;RefreshView();}else Albums("选择电台",All());}
+   if(k==1||k==2){Browse(k==1);return;}
+   if(k==3)Albums("全部电台",All());
+   if(k==4){search.Clear();Albums("搜索",new int[0]);}
+   if(k==5)Albums("我的收藏",All().Where(i=>stars.Contains(Url(i))));
+   if(k==6){var rng=new Random();Albums("随机漫游",Enumerable.Range(0,120).Select(i=>rng.Next(names.Length)).Distinct());}
+   if(k==7){if(current>=0){now=true;RefreshView();}else Albums("选择电台",All());}
   });
  }
  void RefreshView(){
@@ -309,7 +311,7 @@ partial class Pod : Form {
     string label=page.ids==null?page.labels[k]:names[page.ids[k]];
     if(page.title=="音乐风格")label=label.Split(new[]{"   "},StringSplitOptions.None)[0];
     if(page.ids==null)label=L(label);
-    Txt(label,25,y,189,43,page.ids!=null?11:label.Length>5?12:13,selected?white:ink);
+    Txt(label,25,y,189,43,page.ids!=null||label.Length>10?11:label.Length>5?12:13,selected?white:ink);
    }
    if(page.Count==0)Txt(L(search.Visible?(search.TextLength>0?"无结果":"输入台名"):"暂无收藏"),24,TopY,190,43,chinese?13:11,gray);
    int id=page.ids!=null&&page.Count>0?page.ids[page.index]:current>=0?current:Math.Min(page.index+1,names.Length-1);
@@ -317,9 +319,11 @@ partial class Pod : Form {
     var key=page.labels[page.index].Split(new[]{"   "},StringSplitOptions.None)[0];
     id=Math.Max(0,Array.IndexOf(genre,(byte)styles.IndexOf(key)));
    }
+   if(page.groups!=null)id=page.groups[page.index].Stations[0];
    int n=search.Visible?75:109;
    Cover(id,278-n/2,TopY+5,n);
    string caption=page.title=="音乐风格"?page.labels[page.index].Split(new[]{"   "},StringSplitOptions.None).Last()+(chinese?" 台":""):history.Count==0?names.Length.ToString("N0"):styles[genre[id]];
+   if(page.groups!=null)caption=page.groups[page.index].Stations.Length+(chinese?" 台":"");
    if(!search.Visible)Txt(L(caption),217,TopY+114,122,30,10,ink,false,true);
    if(page.Count>Rows)Txt("◀    ▶",216,208,124,35,10,blue,false,true);
    Box(16,243,324,41,Color.FromArgb(222,229,237));
@@ -358,7 +362,8 @@ partial class Pod : Form {
   if(page.index<5||page.index>6)throw new Exception("wheel");
   Message msg=new Message();ProcessCmdKey(ref msg,Keys.Right);MoveBy(7);capture("list");
   ProcessCmdKey(ref msg,Keys.Left);Back();
-  SetIndex(2);SelectRow();search.Text="Groove Salad";capture("find");
+  CheckBrowse(capture);
+  SetIndex(4);SelectRow();search.Text="Groove Salad";capture("find");
   var t=new Timer(){Interval=4000};int n=0;var p=Process.GetCurrentProcess();
   t.Tick+=(s,e)=>{
    p.Refresh();File.AppendAllText("report.txt",n+" "+p.WorkingSet64+" "+p.PrivateMemorySize64+" "+p.TotalProcessorTime+" "+state+" "+(player==null?"":(int)Get(player,"playState")+" "+Get(controls,"currentPosition"))+"\r\n");
