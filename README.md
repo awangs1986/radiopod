@@ -28,10 +28,24 @@ At 11:47 the DJ plays something you’ve never heard. You catch the bass line, h
 <p align="center">
   <img src="docs/styles.png" width="200" alt="Browse by genre">
   <img src="docs/find.png" width="200" alt="Search for Groove Salad">
-  <img src="docs/playing.png" width="200" alt="Live stream with a locally drawn sleeve">
+  <img src="docs/playing.png" width="200" alt="Live artist, title and cover">
 </p>
 
 **English is the first-run language.** Right-click the case or tray icon and choose **简体中文** or **English**. The interface changes while the station keeps playing. Your choice survives a restart. Broadcasters keep their original station names.
+
+### The name of that song
+
+When the station sends a track title, the display follows the music. Hover over the screen to see the full broadcast text, station, genre and stream format. You can try **Radio Paradise Main Mix 128k MP3** or **SomaFM Groove Salad**.
+
+<p align="center">
+  <img src="docs/playing.png" width="214" alt="Pulp, Spike Island, with artwork from Radio Paradise">
+  <img src="docs/fallback.png" width="160" alt="Klangstein, Oxident, with the original Groove Salad station sleeve">
+  <img src="docs/second.png" width="160" alt="Oxident after the album artwork arrives">
+</p>
+
+- For MP3 and AAC, a temporary loopback relay reads ICY metadata from the audio connection and forwards audio to Windows Media Player. If that path fails, radioPod tries direct playback. The station controls the information and timing, so it may be delayed, incomplete or missing.
+- For a new track, radioPod checks its cache and recognizes Radio Paradise cover links. Otherwise it can send the reported artist and title to [MusicBrainz](https://musicbrainz.org/) and fetch artwork by release ID from the [Cover Art Archive](https://coverartarchive.org/). Different releases may have different sleeves. Artwork belongs to its respective owners.
+- Up to 64 small JPEGs are stored in `%LOCALAPPDATA%\radioPod\covers`. The station sleeve stays in the browser and appears during playback whenever a match is unavailable. No microphone or audio recognition service is involved.
 
 ### Where is the music coming from?
 
@@ -67,14 +81,16 @@ Drag the case to move it, or use Shift-drag or the middle mouse button. **Graphi
 ### Liner notes
 
 - **Directory** — The December 16, 2026 [Radio Browser](https://www.radio-browser.info/) snapshot contains **63,029 distinct stream addresses**. Multiple bitrates can represent one station. Of those entries, 32,708 have a suggested category and 30,321 are unclassified. Press G to correct a genre locally.
-- **Connections** — Browsing and artwork work offline. Tuning in connects to the broadcaster, sometimes over unencrypted HTTP. Streams can go offline, be region-limited or require a different decoder. Try another bitrate or an MP3 stream. Programming belongs to the broadcasters.
+- **Connections** — Browsing and generated station sleeves work offline. Tuning in connects to the broadcaster, sometimes over unencrypted HTTP. Streams can go offline, be region-limited or require a different decoder. Try another bitrate or an MP3 stream. Programming belongs to the broadcasters.
 - **Storage** — Language and library live in `%LOCALAPPDATA%\radioPod\language.txt` and `library.tsv`. When no new library exists, radioPod reads the earlier DialPod library. Your first edit saves a copy in the new folder.
 - **Under the hood** — C# WinForms, GDI+ and the Windows media component. No embedded browser or continuous animation loop. The wheel math is adapted from [iPod.js](https://github.com/tvillarete/ipod-classic-js/tree/master/app/components/ClickWheel) by Tanner Villarete under its [MIT license](LICENSE.ipod-js). This is an independent project, unaffiliated with Apple.
 
 ### Build and refresh
 
-Run `build.cmd` in the repository root on Windows x64. It uses the .NET Framework compiler and embeds `stations.gz` and `browse.gz`. Run `radioPod.exe --smoke` in a writable test folder for a muted playback and UI check. It saves screenshots, a temporary profile and `report.txt` there, then closes after about 40 seconds.
+Run `build.cmd` in the repository root on Windows x64. It uses the .NET Framework compiler and embeds `stations.gz` and `browse.gz`. Run `radioPod.exe --smoke` in a writable test folder for a muted playback and UI check. It saves screenshots, a temporary profile and `report.txt` there, then closes after about one minute.
 
 To refresh the directory, save a [Radio Browser API](https://docs.radio-browser.info/) response from `/json/stations/search?hidebroken=true&order=clickcount&reverse=true&limit=90000` as `stations.json`. Run `python catalog.py stations.json` with Python 3, then rebuild. The importer keeps non-HLS MP3, AAC, AAC+ and WMA streams and deduplicates resolved URLs.
 
 The catalog tool also runs `browse.py` to build the matching country and language index. Keep both archives together. To rebuild the index alone with the same source export, run `python browse.py stations.json`. Bilingual labels in `locales.tsv` are based on Intl.DisplayNames with additional translations.
+
+Run `checks\check.cmd` for offline ICY parsing, track changes and audio integrity checks. Add `online` to check a live artwork lookup.

@@ -13,6 +13,7 @@ using System.Diagnostics;
 
 partial class Pod : Form {
  [STAThread] static void Main(string[] args){
+  System.Net.ServicePointManager.SecurityProtocol=System.Net.SecurityProtocolType.Tls12;
   SetProcessDPIAware();Application.EnableVisualStyles(); Application.Run(new Pod(args.Contains("--smoke")));
  }
  class Page {
@@ -102,21 +103,41 @@ partial class Pod : Form {
  static object Get(object o,string key){return Call(o,key,BindingFlags.GetProperty);}
  static void Set(object o,string key,object val){Call(o,key,BindingFlags.SetProperty,val);}
  static void Run(object o,string key){Call(o,key,BindingFlags.InvokeMethod);}
- void Play(){
+ Icy relay;
+ Icy.Song song;
+ void ClearStream(){
+  if(relay!=null){relay.Dispose();relay=null;}
+  UpdateSong(null);
+ }
+ void Play(){StartStream(true);}
+ void StartStream(bool metadata){
+  ClearStream();
   current=queue[track];now=true;RefreshView();
   try{
    if(player==null){player=Activator.CreateInstance(Type.GetTypeFromProgID("WMPlayer.OCX"));controls=Get(player,"controls");settings=Get(player,"settings");
     Set(settings,"autoStart",false);Set(settings,"enableErrorDialogs",false);Set(settings,"mute",smoke);}
-   Run(controls,"stop");Set(settings,"volume",vol);Set(player,"URL",Url(current));Run(controls,"play");
+   Run(controls,"stop");Set(settings,"volume",vol);string url=Url(current);
+   var codec=Row(current)[3];
+   if(metadata&&(codec=="MP3"||codec.StartsWith("AAC"))){
+    try{
+     if(url.StartsWith("http://stream.radioparadise.com/"))url="https"+url.Substring(4);
+     relay=new Icy(url,codec=="MP3");url=relay.Start();
+    }catch{ClearStream();url=Url(current);}
+   }
+   Set(player,"URL",url);Run(controls,"play");
    waiting=0;state="连接中";active=true;timer.Start();
   }catch{Stop("请检查 Windows 媒体组件");}
  }
  void Stop(string msg){
-  timer.Stop();active=false;state=msg;try{if(player!=null)Run(player,"close");}catch{}Invalidate();
+  timer.Stop();ClearStream();active=false;state=msg;try{if(player!=null)Run(player,"close");}catch{}Invalidate();
  }
  void TickPlayer(){
   try{
    int code=(int)Get(player,"playState");
+   if(relay!=null){
+    if(relay.Failed||waiting>=11||(code==10&&waiting>=4)){if(smoke)File.AppendAllText("report.txt","Direct playback fallback: "+relay.Error+"\r\n");StartStream(false);return;}
+    if(code==3)UpdateSong(relay.Latest);
+   }
    if(code==3){waiting=0;if(state!="直播中"){state="直播中";Invalidate();}}
    else if(++waiting>18||code==8||code==10&&waiting>5)Stop("无法连接 · 点击重试");
    else if(waiting>2&&state!="缓冲中"){state="缓冲中";Invalidate();}
@@ -195,7 +216,7 @@ partial class Pod : Form {
   int x=ScreenX(point.X),y=ScreenY(point.Y);
   string label="";
   if(x>=16&&x<340&&y>=25&&y<284){
-   if(now)label=names[current]+" · "+L(styles[genre[current]]);
+   if(now)label=(song==null?"":song.Raw+"\n")+names[current]+" · "+L(styles[genre[current]])+" · "+Row(current)[3]+" "+Row(current)[4]+"k";
    else if(y>=TopY&&y<TopY+Rows*43){
     int k=x>=216?page.index:page.offset+(y-TopY)/43;
     if(k<page.Count)label=page.ids==null?L(page.labels[k].Split(new[]{"   "},StringSplitOptions.None)[0]):names[page.ids[k]];
@@ -292,12 +313,20 @@ partial class Pod : Form {
   Box(16,25,324,259,white);
   Fade(new Rectangle(16,25,324,46),white,Color.FromArgb(204,216,229));
   Txt(now||history.Count>0?"◀":"FM",22,25,50,46,12,ink,true,true);
-  Txt(now?names[current]:L(page.title),62,25,232,46,now?11:13,ink,true,true);
+  if(now&&song!=null)Txt(song.Title,52,25,250,46,11,ink,true,true);
+  else Txt(now?names[current]:L(page.title),62,25,232,46,now?11:13,ink,true,true);
   Txt(active?"▶":"♫",284,25,56,46,12,blue,true,true);
   if(now){
-   var a=Row(current);Cover(current,24,85,119);
+   var a=Row(current);
+   if(art==null)Cover(current,24,85,119);
+   else g.DrawImage(art,new Rectangle(24,75,119,140));
+   if(song!=null){
+    Txt(song.Artist.Length>0?song.Artist:names[current],154,71,182,39,11,ink,true);
+    Txt(song.Artist.Length>0?names[current]:a[3]+" "+a[4]+"k",154,110,182,31,10,gray);
+   }else{
    Txt(L("正在播放"),154,71,182,38,chinese?12:11,ink,true);
    Txt(a[2]+" "+a[3]+(a[4]=="0"?"":" "+a[4]+"k"),154,109,182,31,10,gray);
+   }
    Txt(L(styles[genre[current]])+" ›",154,140,182,41,12,blue);
    Txt(stars.Contains(a[5])?"★ "+L("已收藏"):"☆ "+L("收藏"),154,181,182,41,12,blue);
    Box(33,229,290,6,Color.Gainsboro);if(vol>0)Box(33,229,290*vol/100,6,blue);
@@ -366,13 +395,13 @@ partial class Pod : Form {
   SetIndex(4);SelectRow();search.Text="Groove Salad";capture("find");
   var t=new Timer(){Interval=4000};int n=0;var p=Process.GetCurrentProcess();
   t.Tick+=(s,e)=>{
-   p.Refresh();File.AppendAllText("report.txt",n+" "+p.WorkingSet64+" "+p.PrivateMemorySize64+" "+p.TotalProcessorTime+" "+state+" "+(player==null?"":(int)Get(player,"playState")+" "+Get(controls,"currentPosition"))+"\r\n");
-   if(n==1){queue=All().Where(i=>Url(i).Contains("ice1.somafm.com/groovesalad-128-mp3")).ToArray();if(queue.Length==0)queue=page.ids;else queue=queue.Concat(page.ids.Where(i=>i!=queue[0])).ToArray();Play();}
+   p.Refresh();File.AppendAllText("report.txt",n+" "+p.WorkingSet64+" "+p.PrivateMemorySize64+" "+p.TotalProcessorTime+" "+state+" "+(relay==null?"direct":"relay")+" "+(song==null?"-":song.Raw)+" "+coverSource+" "+(player==null?"":(int)Get(player,"playState")+" "+Get(controls,"currentPosition"))+"\r\n");
+   if(n==1){queue=All().Where(i=>Url(i)=="http://stream.radioparadise.com/mp3-128").ToArray();if(queue.Length==0)queue=page.ids;else queue=queue.Concat(page.ids.Where(i=>Url(i).Contains("ice6.somafm.com/groovesalad-128-mp3"))).Concat(page.ids.Where(i=>i!=queue[0])).ToArray();Play();}
    if(n==5){capture("playing");zhItem.PerformClick();capture("playing-zh");
     options.Items[6].PerformClick();capture("nano-zh");enItem.PerformClick();capture("nanoplay");
     OnMouseDown(mouse(178,539));OnMouseUp(mouse(178,539));if(active)throw new Exception("stop");
     OnMouseDown(mouse(178,539));OnMouseUp(mouse(178,539));if(!active)throw new Exception("reconnect");}
-   if(n==7){Skip(1);MoveBy(-1);}if(++n==10){zhItem.PerformClick();Close();}
+   if(n==7){Skip(1);MoveBy(-1);}if(n==14)capture("second");if(++n==15){zhItem.PerformClick();Close();}
   };t.Start();
  }
 }

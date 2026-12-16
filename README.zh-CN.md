@@ -33,6 +33,20 @@
   <img src="docs/playing-zh.png" width="190" alt="中文播放页和电台封面">
 </p>
 
+### 那首歌，叫什么名字
+
+下次公交车报站时，低头看一眼就好。电台发来曲目信息后，播放页会跟着换歌，显示歌名、歌手和封面。鼠标停在屏幕上可以查看完整曲目信息、台名、风格和音频格式。可以先试试 **Radio Paradise Main Mix 128k MP3** 或 **SomaFM Groove Salad**。
+
+<p align="center">
+  <img src="docs/playing-zh.png" width="214" alt="Radio Paradise 播放 Pulp 的 Spike Island，显示电台提供的专辑封面">
+  <img src="docs/fallback.png" width="160" alt="SomaFM 播放 Klangstein 的 Oxident，显示电台原封面">
+  <img src="docs/second.png" width="160" alt="同一首 Oxident 匹配到专辑封面后">
+</p>
+
+- 对 MP3 和 AAC 直播流，程序通过临时的本机回环连接转交音频，从同一条直播流读取 ICY 曲目信息。若转交失败，会尝试由系统播放器直接播放。曲名和更新时间取决于电台，有时只有节目名，或比声音稍有延迟。
+- 换歌时先读取本地缓存。程序可识别 Radio Paradise 的专辑封面链接，其他情况下会尝试将歌手和歌名发给 [MusicBrainz](https://musicbrainz.org/)，再按发行版本编号从 [Cover Art Archive](https://coverartarchive.org/) 获取图片。同一首歌的不同发行版可能有不同封面。封面版权归原权利人所有。
+- 最多缓存 64 张缩略图，保存在 `%LOCALAPPDATA%\radioPod\covers`。浏览列表和匹配失败时仍显示本地生成的电台封面。程序不使用麦克风，也不把音频上传给识曲服务。
+
 ### 从哪里播来，用什么语言
 
 在主菜单选 **国家/地区**，可以按电台登记的所在地找台。选 **语言**，可以跨地区收听同一种语言。这里的语言指电台标注的播出语言，切换软件界面语言仍在右键菜单。继续往下滚动，就能找到搜索和收藏。
@@ -68,14 +82,16 @@
 ### 唱片内页
 
 - **目录**　内置 2026 年 12 月 16 日的 [Radio Browser](https://www.radio-browser.info/) 快照，共 **63,029 条不同的直播地址**。同一个台的不同码率可能分列。32,708 条按标签、台名和地址推断了分类，30,321 条待标注。分类有误时可以按 G 修改。
-- **联网**　浏览目录和绘制封面都能离线完成。选台后会连接电台运营方，部分地址使用明文 HTTP。电台可能停播、限制地区或需要其他解码器，连接失败时可以改选其他码率或 MP3 版本。节目内容归相应运营方所有。
+- **联网**　浏览目录和绘制电台封面都能离线完成。选台后会连接电台运营方，部分地址使用明文 HTTP。电台可能停播、限制地区或需要其他解码器，连接失败时可以改选其他码率或 MP3 版本。节目内容归相应运营方所有。
 - **本地文件**　语言写入 `%LOCALAPPDATA%\radioPod\language.txt`，收藏和分类写入同目录的 `library.tsv`。新目录还没有收藏文件时，程序会读取旧版 DialPod 的收藏，首次编辑后在新目录保存副本。
 - **制作**　使用 C# WinForms、GDI+ 和 Windows 系统媒体组件，无内嵌浏览器，也不持续刷新动画。滚轮算法移植自 Tanner Villarete 的 [iPod.js](https://github.com/tvillarete/ipod-classic-js/tree/master/app/components/ClickWheel)，保留[原 MIT 许可](LICENSE.ipod-js)。本项目独立开发，与 Apple 无隶属关系。
 
 ### 构建与更新目录
 
-在 Windows x64 上运行仓库根目录的 `build.cmd`，脚本会调用 .NET Framework 编译器，把 `stations.gz` 和 `browse.gz` 嵌入程序。在可写的测试目录里运行 `radioPod.exe --smoke` 可静音检查界面和播放，约 40 秒后自动退出。截图、独立测试配置和 `report.txt` 会保存在该目录。
+在 Windows x64 上运行仓库根目录的 `build.cmd`，脚本会调用 .NET Framework 编译器，把 `stations.gz` 和 `browse.gz` 嵌入程序。在可写的测试目录里运行 `radioPod.exe --smoke` 可静音检查界面和播放，约一分钟后自动退出。截图、独立测试配置和 `report.txt` 会保存在该目录。
 
 如需更新目录，将 [Radio Browser API](https://docs.radio-browser.info/) 的 `/json/stations/search?hidebroken=true&order=clickcount&reverse=true&limit=90000` 返回值保存为 `stations.json`，用 Python 3 运行 `python catalog.py stations.json`，再重新构建。导入时保留非 HLS 的 MP3、AAC、AAC+ 和 WMA 流，并按解析后的网址去重。
 
 目录脚本会调用 `browse.py` 生成国家和语言索引，两个压缩文件需要配套使用。若只想从同一份原始数据重建索引，运行 `python browse.py stations.json` 即可。`locales.tsv` 的双语名称来自 Intl.DisplayNames 和手工补译。
+
+运行 `checks\check.cmd` 可离线检查曲名解析、切歌和音频数据完整性。加上 `online` 参数可额外测试在线专辑封面匹配。
