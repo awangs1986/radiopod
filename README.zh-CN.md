@@ -1,14 +1,30 @@
-# radioPod
+# radioPod — 复古 iPod 风格的 Windows 全球网络电台
 
-**一台从千禧年音乐黄金年代寄来的桌面电台。**
+<p align="center"><strong>转动滚轮，把世界调到耳边。</strong><br>一台从千禧年音乐黄金年代寄来的桌面电台。</p>
 
-[English](README.md) · [下载 Windows 免安装版](dist/radioPod-Windows.zip) · [操作指南](#滚轮与按键)
+**radioPod** 是一款适用于 Windows 10/11 的轻量、免安装网络电台播放器，灵感来自经典 iPod、iPod mini 和 iPod nano。用滚轮搜索全球在线广播，在桌面上收听音乐、探索不同国家的电台，查看实时歌名、歌手和专辑封面。播放器无需登录音乐账号，也不依赖内嵌网页。
+
+[**下载 Windows 免安装版**](dist/radioPod-Windows.zip) · [English](README.md) · [操作指南](#滚轮与按键)
 
 <p align="center">
   <img src="docs/mini-zh.png" width="214" alt="银色 mini 的中文主菜单">
   <img src="docs/styles-zh.png" width="214" alt="按风格找台">
   <img src="docs/nano-zh.png" width="160" alt="正在收听 Groove Salad 的 nano">
 </p>
+
+<p align="center"><strong>63,029 条直播地址 · 233 个国家和地区 · 149 种语言 · 3 种复古机身</strong><br><sub>内置 Radio Browser 2026 年 12 月 16 日目录快照；直播地址数量不等于独立电台数量，实际可收听情况以电台为准。</sub></p>
+
+## 功能亮点
+
+| 功能 | 体验 |
+| --- | --- |
+| 🌍 全球网络电台 | 按国家、地区、语言、音乐风格或台名找台，离线也能浏览内置目录。 |
+| 🎛️ 复古滚轮 | 经典 iPod、mini、nano 三种机身随时切换，兼顾鼠标和键盘操作。 |
+| 🎵 实时曲目信息 | 电台提供曲目信息时显示歌名、歌手和匹配的专辑封面，缺失时保留本地生成的电台封面。 |
+| 🔀 音乐探索 | 搜索、随机漫游、收藏与本地风格编辑，不必提前挑选歌单。 |
+| 📌 桌面伴侣 | 支持窗口置顶与隐藏至系统托盘，工作时也能听电台。 |
+| 💾 轻量免安装 | C# WinForms 原生 Windows 界面，无内嵌浏览器；需要 .NET Framework 4.8 和 Windows Media Player 旧版组件。 |
+| 🌐 中英双语 | 支持简体中文和英文，切换不中断播放。 |
 
 ### A 面 · 2004 年，末班车靠窗的座位
 
