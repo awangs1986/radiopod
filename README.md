@@ -89,7 +89,7 @@ Live radio resumes at the current broadcast. In Search, the arrow keys ← →, 
 
 ### Three cases, one library
 
-Right-click to switch cases mid-song. **iPod** has the widest display, **iPod mini** opens by default with rounded aluminum sides, and **iPod nano** takes up a narrow strip of desktop. The latter two draw on the [second-generation mini and first-generation nano](https://support.apple.com/en-us/103823). The color display and artwork are radioPod’s own interpretation.
+Right-click to switch cases mid-song. **iPod** has the widest display, **iPod mini** has rounded aluminum sides, and **iPod nano** is the default when radioPod starts. The latter two draw on the [second-generation mini and first-generation nano](https://support.apple.com/en-us/103823). The color display and artwork are radioPod’s own interpretation.
 
 Drag the case to move it, or use Shift-drag or the middle mouse button. **Graphite** darkens the case. **Always on top** keeps it above ordinary windows. These appearance choices reset on launch.
 

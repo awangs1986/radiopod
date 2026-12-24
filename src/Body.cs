@@ -9,7 +9,7 @@ using System.IO;
 
 partial class Pod {
  const int W=356,H=594;
- int size=214;
+ int size=160;
  protected override CreateParams CreateParams {
   get {var cp=base.CreateParams;cp.ClassStyle|=0x20000;return cp;}
  }

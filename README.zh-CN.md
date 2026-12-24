@@ -91,7 +91,7 @@
 
 ### 三种机身，同一本收藏册
 
-右键即可换款。**iPod** 屏幕最宽，默认的 **iPod mini** 有圆弧铝壳，**iPod nano** 适合留在桌面窄窄的一角。后两款的外形参考[苹果的第二代 mini 和初代 nano](https://support.apple.com/zh-cn/103823)，都保留了 radioPod 的彩色屏幕和电台封面。
+右键即可换款。**iPod** 屏幕最宽，**iPod mini** 有圆弧铝壳。每次启动时默认使用纤细的 **iPod nano**。后两款的外形参考[苹果的第二代 mini 和初代 nano](https://support.apple.com/zh-cn/103823)，都保留了 radioPod 的彩色屏幕和电台封面。
 
 拖动外壳就能移动窗口，也可以按住 Shift 左拖或用鼠标中键拖动。右键可选「始终置顶」和「深灰机身」。下次启动恢复默认外观，语言和收藏会保留。
 
