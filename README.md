@@ -1,15 +1,30 @@
-# radioPod
+# radioPod — Retro Internet Radio Player for Windows
 
-**A little desktop radio from the golden age of the 2000s.**<br>
-**一台从千禧年音乐黄金年代寄来的桌面电台。**
+<p align="center"><strong>The whole world on a click wheel.</strong><br>A little desktop radio from the golden age of the 2000s.<br>一台从千禧年音乐黄金年代寄来的桌面电台。</p>
 
-[简体中文](README.zh-CN.md) · [Windows download](dist/radioPod-Windows.zip) · [Controls](#the-click-wheel)
+**radioPod** is a lightweight, portable **internet radio player for Windows 10/11**, inspired by classic iPod, iPod mini and iPod nano designs. Discover live online radio from around the world with a nostalgic click wheel, a compact desktop interface, live song information and album art. The player requires no music-service login and has no embedded web browser.
+
+[**Download radioPod for Windows**](dist/radioPod-Windows.zip) · [简体中文](README.zh-CN.md) · [Quick start](#side-b--your-first-three-minutes) · [Controls](#the-click-wheel)
 
 <p align="center">
   <img src="docs/ipod.png" width="256" alt="radioPod in the full-size silver case">
   <img src="docs/dark.png" width="190" alt="Graphite mini with the English menu">
   <img src="docs/nanoplay.png" width="142" alt="A slim nano tuned to Groove Salad">
 </p>
+
+<p align="center"><strong>63,029 stream addresses · 233 countries &amp; regions · 149 languages · 3 retro player designs</strong><br><sub>Built-in Radio Browser directory snapshot, December 16, 2026. Stream addresses are not unique stations; availability varies.</sub></p>
+
+## Why radioPod?
+
+| Feature | What you get |
+| --- | --- |
+| 🌍 Global internet radio | Discover online broadcasts by country, language, genre or station name. The built-in directory can be browsed offline. |
+| 🎛️ Retro click-wheel player | Three switchable iPod-inspired cases: classic, mini and nano, with mouse and keyboard controls. |
+| 🎵 Live now-playing information | Song titles, artists and album artwork when metadata and artwork are available; locally generated station covers otherwise. |
+| 🔀 Radio discovery | Search, shuffle, favorites and editable genre tags. Find something new without choosing a playlist. |
+| 📌 Desktop companion | Keep the player always on top, or hide it to the Windows system tray while listening. |
+| 💾 Portable, native Windows app | Extract and launch; no installation package or embedded browser. Native C# WinForms UI; requires .NET Framework 4.8 and Windows Media Player Legacy. |
+| 🌐 Bilingual interface | English and Simplified Chinese, switchable while playing. |
 
 ### Side A · 2004, the last bus home
 
