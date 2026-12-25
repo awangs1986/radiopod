@@ -20,6 +20,9 @@ Keep the existing WinForms/GDI+ drawing, three cases, click-wheel, portable dist
 ## World Roaming
 Top-level menu and tray shortcut. Routes: country-balanced random world radio, Tokyo (explicitly labeled Japan if no city match), NYC jazz (explicitly labeled US jazz if no city match), European classical, 90s-labeled radio, late-night chill, game/film music, and stations in a selection of countries whose representative local civil time is 22:00–04:59. The time zones use Windows' timezone database including DST; exact city/genre is based on available broadcaster metadata, not a universal location or playlist guarantee. Each route shows up to 120 randomly sampled, non-repeated station entries; normal wheel navigation and favorites apply.
 
+## Genre fallback covers
+56 original 512×512 SVG sleeves, 27 named genres plus unclassified; 192×192 offline JPEG derivatives in a ~612 KiB embedded bundle. The playing page still prefers real album art, then selects genre and a stable colorway per station, then falls back to the old procedural station cover if a resource is unavailable. Browsing covers remain unchanged. Source artwork and reproducible generator are in `artwork/`.
+
 ## Verification
 - `build.cmd` builds a portable app with the installed Framework compiler. `checks/check.cmd` runs ICY byte-preservation and metadata tests, catalog refresh fixtures, old URL/UUID migration, dedup/backup grouping, bounded retry, mpv metadata event parsing, and roaming category checks. It does not connect to live stations unless `online` is passed explicitly.
 - `dotnet run --project checks/portable/Portable.csproj -c Release` repeats independent CPU-only checks with a test-only JSON adapter on .NET 8. It is not an actual .NET Framework runtime test.

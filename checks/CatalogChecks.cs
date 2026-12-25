@@ -72,6 +72,16 @@ internal static class CatalogChecks {
   Check(RoamingRules.Select(roam,roam.Visible(),genre,7,zone,rng).Stations.SequenceEqual(new[]{0,1}),"local night selection");
   Check(RoamingRules.Select(roam,roam.Visible(),genre,0,zone,rng).Stations.Select(i=>roam.Stations[i].Country).Distinct().Count()==3,"world roaming samples distinct countries");
 
+  GenreCoverBank covers;
+  using(var resource=Assembly.GetExecutingAssembly().GetManifestResourceStream("fallback-covers.gz"))
+   covers=GenreCoverBank.Load(resource);
+  Check(covers.Count==56&&GenreCoverBank.Genres.Count()==28,"56 genre sleeves across 28 categories");
+  foreach(string style in GenreCoverBank.Genres){
+   string firstKey=GenreCoverBank.Key(style,"station-a"),secondKey=GenreCoverBank.Key(style,"station-b");
+   Check(firstKey!=secondKey&&covers.Find(firstKey)!=null&&covers.Find(secondKey)!=null,"both stable colorways for "+style);
+  }
+  Check(GenreCoverBank.Key("未知分类","station-a")==GenreCoverBank.Key(null,"station-a"),"unknown genre falls back to radio");
+  Check(GenreCoverBank.Key("爵士","station-a")==GenreCoverBank.Key("爵士","station-a"),"station sleeve is deterministic");
   string temp=Path.Combine(Path.GetTempPath(),"radioPod-check-"+Guid.NewGuid().ToString("N"));
   Directory.CreateDirectory(temp);
   try{

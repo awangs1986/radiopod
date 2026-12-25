@@ -16,9 +16,13 @@
 
 ## 2.0 source preview
 
-The current feature branch adds native Windows MediaPlayer playback (with optional mpv and legacy WMP fallbacks), bounded reconnect, UUID-aware refresh, persistent player settings, listening history, custom stations, tray/media keys, and **World Roaming**. Try Tokyo Radio, New York Jazz, European Classical, 90s Hits or Night Around the World. See the [implementation and acceptance guide](docs/world-roaming/HANDOFF.md).
+The current feature branch adds native Windows MediaPlayer playback (with optional mpv and legacy WMP fallbacks), bounded reconnect, UUID-aware refresh, persistent player settings, listening history, custom stations, tray/media keys, and **World Roaming**. The preview also includes 56 original genre-specific fallback album sleeves (28 categories, two colorways each). Try Tokyo Radio, New York Jazz, European Classical, 90s Hits or Night Around the World. See the [implementation and acceptance guide](docs/world-roaming/HANDOFF.md).
 
 **Build from source to try this preview.** The downloadable ZIP below is the previous stable release. Windows playback and visual acceptance must be verified before replacing it.
+
+## Original genre sleeves
+
+[Browse all 28 genre designs](artwork/fallback-covers/README.md). Each has two editable SVG colorways, bundled as small JPEG thumbnails for the native WinForms player. No extra runtime dependency or cover server is needed.
 
 ## Why radioPod?
 
@@ -26,7 +30,7 @@ The current feature branch adds native Windows MediaPlayer playback (with option
 | --- | --- |
 | 🌍 Global internet radio | Discover online broadcasts by country, language, genre or station name. The built-in directory can be browsed offline. |
 | 🎛️ Retro click-wheel player | Three switchable iPod-inspired cases: classic, mini and nano, with mouse and keyboard controls. |
-| 🎵 Live now-playing information | Song titles, artists and album artwork when metadata and artwork are available; locally generated station covers otherwise. |
+| 🎵 Live now-playing information | Song titles, artists and album artwork when metadata and artwork are available; original genre sleeves during playback when artwork is missing; generated station covers in browsing lists. |
 | 🔀 Radio discovery | Search, shuffle, favorites and editable genre tags. Find something new without choosing a playlist. |
 | 📌 Desktop companion | Keep the player always on top, or hide it to the Windows system tray while listening. |
 | 💾 Portable, native Windows app | Extract and launch; no installation package or embedded browser. Native C# WinForms UI; .NET Framework 4.8. The previous stable ZIP uses Windows Media Player Legacy. |
@@ -66,7 +70,7 @@ When the station sends a track title, the display follows the music. Hover over 
 
 - For MP3 and AAC, a temporary loopback relay reads ICY metadata from the audio connection and forwards audio to Windows Media Player. If that path fails, radioPod tries direct playback. The station controls the information and timing, so it may be delayed, incomplete or missing.
 - For a new track, radioPod checks its cache and recognizes Radio Paradise cover links. Otherwise it can send the reported artist and title to [MusicBrainz](https://musicbrainz.org/) and fetch artwork by release ID from the [Cover Art Archive](https://coverartarchive.org/). Different releases may have different sleeves. Artwork belongs to its respective owners.
-- Up to 64 small JPEGs are stored in `%LOCALAPPDATA%\radioPod\covers`. The station sleeve stays in the browser and appears during playback whenever a match is unavailable. No microphone or audio recognition service is involved.
+- Up to 64 small JPEGs are stored in `%LOCALAPPDATA%\radioPod\covers`. The generated station sleeve stays in the browser; Now Playing uses an original locally embedded genre sleeve whenever album art is unavailable. No microphone or audio recognition service is involved.
 
 ### Where is the music coming from?
 

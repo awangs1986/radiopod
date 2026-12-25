@@ -17,3 +17,9 @@ The tests did not fetch or play live music. The two API calls retrieved station 
 Reproduce:
 - Windows: `build.cmd`, `checks\check.cmd`, `python checks/offline_audio.py --backend native`
 - CPU-only logic: `dotnet run --project checks/portable/Portable.csproj -c Release`
+
+## Original SVG fallback sleeve follow-up
+- 56 source SVG files are valid XML with a 512×512 viewBox, and 56 JPEG derivatives decode at 192×192; all entries in the compressed bundle exactly match the rendered JPEGs.
+- All 28 embedded catalog genre keys (27 named + unclassified) map to the correct two colorways. The portable suite now passes 65 assertions plus the ICY checks.
+- Windows application and test runner cross-compiled again against .NET Framework 4.8/C# 5 with the embedded cover resource.
+- Actual Windows rendering and replacement of a fallback by downloaded album art remain untested on Windows. Artwork priority is explicit in `DrawFront`: real art first, genre sleeve second, prior station art if the resource fails.

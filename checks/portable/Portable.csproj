@@ -10,10 +10,12 @@
     <Compile Include="../../src/Playback.cs" />
     <Compile Include="../../src/Icy.cs" />
     <Compile Include="../../src/Roaming.cs" />
+    <Compile Include="../../src/GenreCoverBank.cs" />
     <Compile Include="../CatalogChecks.cs" />
     <Compile Include="../IcyChecks.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="JsonShim.cs" />
     <EmbeddedResource Include="../../stations.gz" LogicalName="stations.gz" />
+    <EmbeddedResource Include="../../src/assets/fallback-covers.gz" LogicalName="fallback-covers.gz" />
   </ItemGroup>
 </Project>

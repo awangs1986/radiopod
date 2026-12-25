@@ -115,7 +115,7 @@ partial class Pod : Form {
   LoadData();LoadHistory();Home();timer.Tick+=(s,e)=>TickPlayer();
   InitExtras();RestoreSession();
   FormClosing+=(s,e)=>{SaveSession();SaveHistory();UnregisterMediaKeys();Stop("已停止");};
-  FormClosed+=(s,e)=>tip.Dispose();
+  FormClosed+=(s,e)=>{tip.Dispose();DisposeGenreBitmap();};
   if(offline!=null)Shown+=(s,e)=>OfflinePlaybackCheck(offline.Substring("--offline-check=".Length));
   else if(test)Shown+=(s,e)=>Smoke();
  }
@@ -386,8 +386,8 @@ partial class Pod : Form {
   Txt(active?"▶":"♫",284,25,56,46,12,blue,true,true);
   if(now){
    var a=Row(current);
-   if(art==null)Cover(current,24,85,119);
-   else g.DrawImage(art,new Rectangle(24,75,119,140));
+   if(art==null)DrawGenreFallback(current,24,85,119);
+   else g.DrawImage(art,new Rectangle(24,85,119,119));
    if(song!=null){
     Txt(song.Artist.Length>0?song.Artist:names[current],154,71,182,39,11,ink,true);
     Txt(song.Artist.Length>0?names[current]:a[3]+" "+a[4]+"k",154,110,182,31,10,gray);
