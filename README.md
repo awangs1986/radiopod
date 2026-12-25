@@ -14,16 +14,26 @@
 
 <p align="center"><strong>63,029 stream addresses · 233 countries &amp; regions · 149 languages · 3 retro player designs</strong><br><sub>Built-in Radio Browser directory snapshot, December 16, 2026. Stream addresses are not unique stations; availability varies.</sub></p>
 
+## 2.0 source preview
+
+The 2.0 source preview adds native Windows MediaPlayer playback (with optional mpv and legacy WMP fallbacks), bounded reconnect, UUID-aware refresh, persistent player settings, listening history, custom stations, tray/media keys, and **World Roaming**. The preview also includes 56 original genre-specific fallback album sleeves (28 categories, two colorways each). Try Tokyo Radio, New York Jazz, European Classical, 90s Hits or Night Around the World. See the [implementation and acceptance guide](docs/world-roaming/HANDOFF.md).
+
+**Build from source to try this preview.** The downloadable ZIP below is the previous stable release. Windows playback and visual acceptance must be verified before replacing it.
+
+## Original genre sleeves
+
+[Browse all 28 genre designs](artwork/fallback-covers/README.md). Each has two editable SVG colorways, bundled as small JPEG thumbnails for the native WinForms player. No extra runtime dependency or cover server is needed.
+
 ## Why radioPod?
 
 | Feature | What you get |
 | --- | --- |
 | 🌍 Global internet radio | Discover online broadcasts by country, language, genre or station name. The built-in directory can be browsed offline. |
 | 🎛️ Retro click-wheel player | Three switchable iPod-inspired cases: classic, mini and nano, with mouse and keyboard controls. |
-| 🎵 Live now-playing information | Song titles, artists and album artwork when metadata and artwork are available; locally generated station covers otherwise. |
+| 🎵 Live now-playing information | Song titles, artists and album artwork when metadata and artwork are available; original genre sleeves during playback when artwork is missing; generated station covers in browsing lists. |
 | 🔀 Radio discovery | Search, shuffle, favorites and editable genre tags. Find something new without choosing a playlist. |
 | 📌 Desktop companion | Keep the player always on top, or hide it to the Windows system tray while listening. |
-| 💾 Portable, native Windows app | Extract and launch; no installation package or embedded browser. Native C# WinForms UI; requires .NET Framework 4.8 and Windows Media Player Legacy. |
+| 💾 Portable, native Windows app | Extract and launch; no installation package or embedded browser. Native C# WinForms UI; .NET Framework 4.8. The previous stable ZIP uses Windows Media Player Legacy. |
 | 🌐 Bilingual interface | English and Simplified Chinese, switchable while playing. |
 
 ### Side A · 2004, the last bus home
@@ -38,7 +48,7 @@ At 11:47 the DJ plays something you’ve never heard. You catch the bass line, h
 
 1. Download the [portable Windows build](dist/radioPod-Windows.zip), extract it and open **radioPod.exe**. The unsigned build targets Windows 10/11 x64 with .NET Framework 4.8 and Windows Media Player Legacy.
 2. Open **Search**, type **Groove Salad**, then choose an MP3 stream. Or open **Shuffle** for a new list of stations. Hover over a shortened name to read it in full.
-3. Press **F** when you hear something worth finding again. Right-click the case and choose **Hide to tray** to keep listening. A click on the tiny player in the notification area brings it back.
+3. Press **F** when you hear something worth finding again. Right-click the case and choose **Hide to tray** to keep listening. A click on the tiny player in the notification area brings it back. Choose **Quit** at the bottom of either right-click menu to dim the LCD, briefly show dark glass, and exit completely (Alt+F4 does the same).
 
 <p align="center">
   <img src="docs/styles.png" width="200" alt="Browse by genre">
@@ -60,7 +70,7 @@ When the station sends a track title, the display follows the music. Hover over 
 
 - For MP3 and AAC, a temporary loopback relay reads ICY metadata from the audio connection and forwards audio to Windows Media Player. If that path fails, radioPod tries direct playback. The station controls the information and timing, so it may be delayed, incomplete or missing.
 - For a new track, radioPod checks its cache and recognizes Radio Paradise cover links. Otherwise it can send the reported artist and title to [MusicBrainz](https://musicbrainz.org/) and fetch artwork by release ID from the [Cover Art Archive](https://coverartarchive.org/). Different releases may have different sleeves. Artwork belongs to its respective owners.
-- Up to 64 small JPEGs are stored in `%LOCALAPPDATA%\radioPod\covers`. The station sleeve stays in the browser and appears during playback whenever a match is unavailable. No microphone or audio recognition service is involved.
+- Up to 64 small JPEGs are stored in `%LOCALAPPDATA%\radioPod\covers`. The generated station sleeve stays in the browser; Now Playing uses an original locally embedded genre sleeve whenever album art is unavailable. No microphone or audio recognition service is involved.
 
 ### Where is the music coming from?
 
@@ -89,9 +99,9 @@ Live radio resumes at the current broadcast. In Search, the arrow keys ← →, 
 
 ### Three cases, one library
 
-Right-click to switch cases mid-song. **iPod** has the widest display, **iPod mini** has rounded aluminum sides, and **iPod nano** is the default when radioPod starts. The latter two draw on the [second-generation mini and first-generation nano](https://support.apple.com/en-us/103823). The color display and artwork are radioPod’s own interpretation.
+Right-click to switch cases mid-song. **iPod** has the widest display, **iPod mini** has rounded aluminum sides, and **iPod nano** is the first-run default. The latter two draw on the [second-generation mini and first-generation nano](https://support.apple.com/en-us/103823). The color display and artwork are radioPod’s own interpretation.
 
-Drag the case to move it, or use Shift-drag or the middle mouse button. **Graphite** darkens the case. **Always on top** keeps it above ordinary windows. These appearance choices reset on launch.
+Drag the case to move it, or use Shift-drag or the middle mouse button. **Graphite** darkens the case. **Always on top** keeps it above ordinary windows. In the source preview, these appearance choices and the last selected station persist; the player does not autoplay on launch.
 
 ### Liner notes
 
@@ -102,7 +112,7 @@ Drag the case to move it, or use Shift-drag or the middle mouse button. **Graphi
 
 ### Build and refresh
 
-Run `build.cmd` in the repository root on Windows x64. It uses the .NET Framework compiler and embeds `stations.gz` and `browse.gz`. Run `radioPod.exe --smoke` in a writable test folder for a muted playback and UI check. It saves screenshots, a temporary profile and `report.txt` there, then closes after about one minute.
+Run `build.cmd` in the repository root on Windows x64. The updated source can refresh its directory from the right-click menu, without rebuilding; the downloaded directory is applied on restart. It uses the .NET Framework compiler and embeds `stations.gz` and `browse.gz`. Run `radioPod.exe --smoke` in a writable test folder for a muted playback and UI check. It saves screenshots, a temporary profile and `report.txt` there, then closes after about one minute.
 
 To refresh the directory, save a [Radio Browser API](https://docs.radio-browser.info/) response from `/json/stations/search?hidebroken=true&order=clickcount&reverse=true&limit=90000` as `stations.json`. Run `python catalog.py stations.json` with Python 3, then rebuild. The importer keeps non-HLS MP3, AAC, AAC+ and WMA streams and deduplicates resolved URLs.
 

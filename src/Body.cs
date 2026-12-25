@@ -44,8 +44,8 @@ partial class Pod {
   tray.MouseClick+=(s,e)=>{if(e.Button==MouseButtons.Left)Reveal();};
   ContextMenuStrip=options;
   var visible=options.Items.Add("隐藏到托盘",null,(s,e)=>{if(Visible)Stow();else Reveal();});
-  var pin=new ToolStripMenuItem("始终置顶"){CheckOnClick=true};
-  var shade=new ToolStripMenuItem("深灰机身"){CheckOnClick=true};
+  var pin=new ToolStripMenuItem("始终置顶"){CheckOnClick=true,Checked=TopMost};
+  var shade=new ToolStripMenuItem("深灰机身"){CheckOnClick=true,Checked=dark};
   pin.Click+=(s,e)=>TopMost=pin.Checked;
   shade.Click+=(s,e)=>{dark=shade.Checked;Invalidate();};
   options.Items.Add(pin);options.Items.Add(shade);
@@ -64,24 +64,24 @@ partial class Pod {
   zhItem.Click+=(s,e)=>ChooseLanguage(true);
   options.Items.Add(new ToolStripSeparator());
   var hint=options.Items.Add("");hint.Enabled=false;
-  var quit=options.Items.Add("",null,(s,e)=>Close());
+  quitItem=new ToolStripMenuItem("");quitItem.Click+=(s,e)=>BeginPowerOff();
   UpdateLanguage=()=>{
    tray.Text=chinese?"radioPod · 单击呼出":"radioPod · Click to show";
    visible.Text=Visible?(chinese?"隐藏到托盘":"Hide to tray"):(chinese?"显示 radioPod":"Show radioPod");
    pin.Text=chinese?"始终置顶":"Always on top";
    shade.Text=chinese?"深灰机身":"Graphite";
    hint.Text=chinese?"移动 · 左拖外壳 / 中键拖动":"Drag the case to move";
-   quit.Text=chinese?"退出":"Quit";
+   quitItem.Text=chinese?"退出":"Quit";
    enItem.Checked=!chinese;zhItem.Checked=chinese;
   };
-  options.Opening+=(s,e)=>UpdateLanguage();
+  options.Opening+=(s,e)=>{if(PoweringOff)e.Cancel=true;else UpdateLanguage();};
   UpdateLanguage();
   FormClosed+=(s,e)=>{tray.Visible=false;tray.Dispose();options.Dispose();miniIcon.Dispose();};
   using(var dc=Graphics.FromHwnd(IntPtr.Zero))dpi=dc.DpiX/96f;
   ResizeBody(size);
  }
- void Reveal(){Show();WindowState=FormWindowState.Normal;Activate();tray.Visible=false;if(search.Visible)search.Focus();}
- void Stow(){tray.Visible=true;Hide();}
+ void Reveal(){if(PoweringOff)return;Show();WindowState=FormWindowState.Normal;Activate();tray.Visible=false;if(search.Visible)search.Focus();}
+ void Stow(){if(PoweringOff)return;tray.Visible=true;Hide();}
  void ResizeBody(int w){
   Point center=new Point(Left+Width/2,Top+Height/2);size=w;
   ClientSize=new Size((int)Math.Round(w*dpi),(int)Math.Round(w*dpi*(Mini?1.82:Nano?2.26:1.418)));
@@ -165,7 +165,8 @@ partial class Pod {
   if(Mini||Nano)Shell();
   else{g.ScaleTransform(sx,sy);Metal();Plate(12,19,328,268,16,Brushes.Black);g.ResetTransform();}
   g.TranslateTransform(leftLCD,topLCD);g.ScaleTransform(lcdW/324,lcdH/259);g.TranslateTransform(-16,-25);
-  DrawFront();
+  if(!PoweringOff||powerOffAlpha<255)DrawFront();
+  if(PoweringOff)DrawPowerOff();
   g.ResetTransform();Wheel();
  }
 }

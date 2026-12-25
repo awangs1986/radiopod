@@ -21,7 +21,7 @@ partial class Pod {
  void UpdateSong(Icy.Song value){
   if(song==value)return;
   bool same=value!=null&&song!=null&&value.Raw==song.Raw;
-  song=value;tip.SetToolTip(this,"");
+  song=value;RecordSong(value);tip.SetToolTip(this,"");
   if(!same||art==null){
    wanted=value;
    if(art!=null){art.Dispose();art=null;}
@@ -73,7 +73,7 @@ partial class Pod {
     }
     if(wanted!=value)return;
     BeginInvoke(new Action(delegate{
-     if(song!=value||IsDisposed)return;
+     if(song!=value||IsDisposed||PoweringOff)return;
      try{
       using(var stream=new MemoryStream(jpeg))
       using(var img=Image.FromStream(stream)){

@@ -14,16 +14,26 @@
 
 <p align="center"><strong>63,029 条直播地址 · 233 个国家和地区 · 149 种语言 · 3 种复古机身</strong><br><sub>内置 Radio Browser 2026 年 12 月 16 日目录快照；直播地址数量不等于独立电台数量，实际可收听情况以电台为准。</sub></p>
 
+## 2.0 源码预览
+
+本次新增 Windows 原生 MediaPlayer 播放后端（可选 mpv、旧 WMP 兼容回退）、自动重连、基于 UUID 的在线目录更新、设置记忆、最近/常听电台、歌曲历史、自定义 URL、托盘及媒体键控制，以及 **环球漫游**（东京电台、纽约爵士、欧洲古典、90 年代金曲、当地深夜等）。同时增加 56 张原创音乐分类备用封面（28 类，每类两款配色）。详细使用和验收说明见 [开发交接文档](docs/world-roaming/HANDOFF.md)。
+
+**请先从源码构建体验新功能。** 当前下载 ZIP 仍是上一稳定版；Windows 播放与界面尚需实机验收后才能替换正式发布包。
+
+## 原创风格封面
+
+[查看全部 28 类封面设计](artwork/fallback-covers/README.md)。每类两款可编辑 SVG 配色，编译时内嵌 JPEG 缩略图，无需网页组件、额外解码依赖或联网生成。
+
 ## 功能亮点
 
 | 功能 | 体验 |
 | --- | --- |
 | 🌍 全球网络电台 | 按国家、地区、语言、音乐风格或台名找台，离线也能浏览内置目录。 |
 | 🎛️ 复古滚轮 | 经典 iPod、mini、nano 三种机身随时切换，兼顾鼠标和键盘操作。 |
-| 🎵 实时曲目信息 | 电台提供曲目信息时显示歌名、歌手和匹配的专辑封面，缺失时保留本地生成的电台封面。 |
+| 🎵 实时曲目信息 | 电台提供曲目信息时显示歌名、歌手和匹配的专辑封面，缺失时播放页显示本地原创风格封面；浏览列表仍使用独立电台封面。 |
 | 🔀 音乐探索 | 搜索、随机漫游、收藏与本地风格编辑，不必提前挑选歌单。 |
 | 📌 桌面伴侣 | 支持窗口置顶与隐藏至系统托盘，工作时也能听电台。 |
-| 💾 轻量免安装 | C# WinForms 原生 Windows 界面，无内嵌浏览器；需要 .NET Framework 4.8 和 Windows Media Player 旧版组件。 |
+| 💾 轻量免安装 | C# WinForms 原生 Windows 界面，无内嵌浏览器；需要 .NET Framework 4.8；原稳定版下载包依赖 Windows Media Player 旧版组件。 |
 | 🌐 中英双语 | 支持简体中文和英文，切换不中断播放。 |
 
 ### A 面 · 2004 年，末班车靠窗的座位
@@ -41,7 +51,7 @@
 1. 下载 [Windows 免安装版](dist/radioPod-Windows.zip)，解压后双击 **radioPod.exe**。程序未签名，面向装有 .NET Framework 4.8 和 Windows Media Player 旧版组件的 Windows 10 / 11 x64。
 2. **第一次启动默认英文。右键机身，选择「简体中文」**。托盘图标的右键菜单也能切换。选一次就会记住，直到你主动改回 English。切换语言不中断播放，台名保留电台提供的原文。
 3. 点「搜索电台」，输入 **Groove Salad**，选一个 MP3 版本。也可以打开「随机漫游」，让电台替你决定下一首。把鼠标停在被截短的台名上能看到全名。
-4. 喜欢就按 **F**。右键选择「隐藏到托盘」，音乐会继续放。单击 Windows 通知区域里的小播放器，就能把它叫回来。
+4. 喜欢就按 **F**。右键选择「隐藏到托盘」，音乐会继续放。单击 Windows 通知区域里的小播放器，就能把它叫回来。右键菜单最下方的「退出」会模拟 iPod LCD 背光渐灭，短暂停留在黑屏，再彻底关闭播放器；Alt+F4 效果相同。
 
 <p align="center">
   <img src="docs/ipod.png" width="256" alt="大屏 iPod">
@@ -61,7 +71,7 @@
 
 - 对 MP3 和 AAC 直播流，程序通过临时的本机回环连接转交音频，从同一条直播流读取 ICY 曲目信息。若转交失败，会尝试由系统播放器直接播放。曲名和更新时间取决于电台，有时只有节目名，或比声音稍有延迟。
 - 换歌时先读取本地缓存。程序可识别 Radio Paradise 的专辑封面链接，其他情况下会尝试将歌手和歌名发给 [MusicBrainz](https://musicbrainz.org/)，再按发行版本编号从 [Cover Art Archive](https://coverartarchive.org/) 获取图片。同一首歌的不同发行版可能有不同封面。封面版权归原权利人所有。
-- 最多缓存 64 张缩略图，保存在 `%LOCALAPPDATA%\radioPod\covers`。浏览列表和匹配失败时仍显示本地生成的电台封面。程序不使用麦克风，也不把音频上传给识曲服务。
+- 最多缓存 64 张缩略图，保存在 `%LOCALAPPDATA%\radioPod\covers`。浏览列表保留独立电台封面；匹配失败时播放页显示本地原创风格封面。程序不使用麦克风，也不把音频上传给识曲服务。
 
 ### 从哪里播来，用什么语言
 
@@ -91,9 +101,9 @@
 
 ### 三种机身，同一本收藏册
 
-右键即可换款。**iPod** 屏幕最宽，**iPod mini** 有圆弧铝壳。每次启动时默认使用纤细的 **iPod nano**。后两款的外形参考[苹果的第二代 mini 和初代 nano](https://support.apple.com/zh-cn/103823)，都保留了 radioPod 的彩色屏幕和电台封面。
+右键即可换款。**iPod** 屏幕最宽，**iPod mini** 有圆弧铝壳。首次启动默认使用纤细的 **iPod nano**。后两款的外形参考[苹果的第二代 mini 和初代 nano](https://support.apple.com/zh-cn/103823)，都保留了 radioPod 的彩色屏幕和电台封面。
 
-拖动外壳就能移动窗口，也可以按住 Shift 左拖或用鼠标中键拖动。右键可选「始终置顶」和「深灰机身」。下次启动恢复默认外观，语言和收藏会保留。
+拖动外壳就能移动窗口，也可以按住 Shift 左拖或用鼠标中键拖动。右键可选「始终置顶」和「深灰机身」。源码预览版会保存机身、位置、音量和上次电台，启动时恢复选中但不自动播放。
 
 ### 唱片内页
 
@@ -106,7 +116,7 @@
 
 在 Windows x64 上运行仓库根目录的 `build.cmd`，脚本会调用 .NET Framework 编译器，把 `stations.gz` 和 `browse.gz` 嵌入程序。在可写的测试目录里运行 `radioPod.exe --smoke` 可静音检查界面和播放，约一分钟后自动退出。截图、独立测试配置和 `report.txt` 会保存在该目录。
 
-如需更新目录，将 [Radio Browser API](https://docs.radio-browser.info/) 的 `/json/stations/search?hidebroken=true&order=clickcount&reverse=true&limit=90000` 返回值保存为 `stations.json`，用 Python 3 运行 `python catalog.py stations.json`，再重新构建。导入时保留非 HLS 的 MP3、AAC、AAC+ 和 WMA 流，并按解析后的网址去重。
+源码预览中可从右键菜单在线更新目录，下次启动生效。若需重新制作内置目录，将 [Radio Browser API](https://docs.radio-browser.info/) 的 `/json/stations/search?hidebroken=true&order=clickcount&reverse=true&limit=90000` 返回值保存为 `stations.json`，用 Python 3 运行 `python catalog.py stations.json`，再重新构建。导入时保留非 HLS 的 MP3、AAC、AAC+ 和 WMA 流，并按解析后的网址去重。
 
 目录脚本会调用 `browse.py` 生成国家和语言索引，两个压缩文件需要配套使用。若只想从同一份原始数据重建索引，运行 `python browse.py stations.json` 即可。`locales.tsv` 的双语名称来自 Intl.DisplayNames 和手工补译。
 
