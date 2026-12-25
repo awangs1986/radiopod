@@ -32,3 +32,11 @@ Top-level menu and tray shortcut. Routes: country-balanced random world radio, T
 - The Linux run does not certify Windows playback, UI, global shortcuts, or live directory availability. No Windows runtime has been run. Keep the existing distribution and do not replace it with an unvalidated preview release.
 
 References: [Radio Browser API](https://docs.radio-browser.info/), [Windows MediaPlayer](https://learn.microsoft.com/en-us/windows/apps/develop/media-playback/play-audio-and-video-with-mediaplayer), [mpv JSON IPC](https://mpv.io/manual/stable/#json-ipc).
+
+## iPod-style power-off
+The original iPod classic [user guide](https://cdsassets.apple.com/live/6GJYWVAV/user/ma630_ipod_classic_120gb_en.pdf#page=6) describes turning off the device with Play/Pause. radioPod adapts this into a desktop Quit command: only the LCD fades (420 ms), briefly rests in an unlit glass state (180 ms minimum), then closes the application. This timing is an original approximation, not a measurement of Apple hardware.
+
+- Quit is the last item in both the case and tray right-click menus, localized in Chinese and English. Tray quit reveals the player to display the animation.
+- The Click Wheel and shell stay lit/unchanged; no new window or CRT scan-line effect. Applies to all three cases and DPI settings.
+- During the transition, retry timers and media keys stop, audio is muted on a best-effort basis, and new inputs/artwork are ignored. Normal FormClosing persists settings/history and disposes playback, relay, tray, artwork and timers. System shutdown and diagnostic closes bypass the animation.
+- Windows acceptance: try Quit from Home, Now Playing, and while reconnecting in each case, with English and Chinese menus; try tray Quit, rapid repeated clicks, and Alt+F4. Confirm that the LCD darkens before the shell disappears, the process/tray icon/audio stop, and launch restores the previous volume and station selection without autoplay.

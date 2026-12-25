@@ -115,7 +115,7 @@ partial class Pod : Form {
   LoadData();LoadHistory();Home();timer.Tick+=(s,e)=>TickPlayer();
   InitExtras();RestoreSession();
   FormClosing+=(s,e)=>{SaveSession();SaveHistory();UnregisterMediaKeys();Stop("已停止");};
-  FormClosed+=(s,e)=>{tip.Dispose();DisposeGenreBitmap();};
+  FormClosed+=(s,e)=>{DisposePowerOff();timer.Dispose();tip.Dispose();DisposeGenreBitmap();};
   if(offline!=null)Shown+=(s,e)=>OfflinePlaybackCheck(offline.Substring("--offline-check=".Length));
   else if(test)Shown+=(s,e)=>Smoke();
  }
@@ -231,6 +231,7 @@ partial class Pod : Form {
   });
  }
  protected override bool ProcessCmdKey(ref Message m,Keys key){
+  if(PoweringOff)return true;
   if(search.Focused&&(key==Keys.Space||key==Keys.Back||key==Keys.Left||key==Keys.Right||key==(Keys.Control|Keys.C)))return base.ProcessCmdKey(ref m,key);
   switch(key){
 
@@ -253,8 +254,9 @@ partial class Pod : Form {
  // Port of iPod.js ClickWheel/helpers.ts: polar angle and wraparound direction.
  double Angle(int x,int y){return Math.Atan2(y-433,x-178)*180/Math.PI;}
  double last,delta;bool turning,moved; Point down;
- protected override void OnMouseWheel(MouseEventArgs e){MoveBy((now?1:-1)*Math.Sign(e.Delta));}
+ protected override void OnMouseWheel(MouseEventArgs e){if(PoweringOff)return;MoveBy((now?1:-1)*Math.Sign(e.Delta));}
  protected override void OnMouseDown(MouseEventArgs e){
+  if(PoweringOff)return;
   if(e.Button==MouseButtons.Middle||(e.Button==MouseButtons.Left&&(ModifierKeys&Keys.Shift)!=0)){
    moving=true;anchor=Cursor.Position;original=Location;Capture=true;return;
   }
@@ -294,6 +296,7 @@ partial class Pod : Form {
  }
  protected override void OnMouseCaptureChanged(EventArgs e){if(!Capture)moving=turning=false;base.OnMouseCaptureChanged(e);}
  protected override void OnMouseMove(MouseEventArgs e){
+  if(PoweringOff)return;
   if(moving){Location=new Point(original.X+Cursor.Position.X-anchor.X,original.Y+Cursor.Position.Y-anchor.Y);return;}
   if(e.Button==MouseButtons.None){Hover(e.Location);return;}
   if(!turning||e.Button!=MouseButtons.Left)return;
@@ -301,6 +304,7 @@ partial class Pod : Form {
   int n=(int)(delta/15);if(n!=0){moved=true;MoveBy(n);delta-=15*n;}
  }
  protected override void OnMouseUp(MouseEventArgs e){
+  if(PoweringOff)return;
   if(moving){moving=false;Capture=false;return;}
   if(!turning)return;turning=false;Capture=false;if(moved)return;
   int x=down.X-178,y=down.Y-433;

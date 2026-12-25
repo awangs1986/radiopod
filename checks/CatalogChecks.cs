@@ -82,6 +82,18 @@ internal static class CatalogChecks {
   }
   Check(GenreCoverBank.Key("未知分类","station-a")==GenreCoverBank.Key(null,"station-a"),"unknown genre falls back to radio");
   Check(GenreCoverBank.Key("爵士","station-a")==GenreCoverBank.Key("爵士","station-a"),"station sleeve is deterministic");
+  var fade=new PowerOffTimeline();
+  Check(fade.Alpha(-1)==0&&fade.Alpha(0)==0,"LCD starts fully lit");
+  Check(fade.Alpha(210)>120&&fade.Alpha(210)<135,"LCD halfway brightness");
+  Check(Enumerable.Range(0,PowerOffTimeline.FadeMs).All(t=>fade.Alpha(t)<=fade.Alpha(t+1)),"LCD fade is monotonic");
+  Check(fade.Alpha(420)==255&&fade.Alpha(10000)==255,"LCD reaches and retains full darkness");
+  fade.MarkBlackPresented(419);
+  Check(!fade.CanClose(10000),"never close before a dark frame was presented");
+  fade.MarkBlackPresented(900); // simulate a delayed Windows timer tick
+  Check(!fade.CanClose(1079),"dark frame is held for full 180 ms after a late tick");
+  fade.MarkBlackPresented(1000); // redundant paint must not restart the hold
+  Check(fade.CanClose(1080)&&fade.CanClose(5000),"finish once after dark hold, even with later paints");
+
   string temp=Path.Combine(Path.GetTempPath(),"radioPod-check-"+Guid.NewGuid().ToString("N"));
   Directory.CreateDirectory(temp);
   try{

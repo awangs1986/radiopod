@@ -16,7 +16,7 @@
 
 ## 2.0 source preview
 
-The current feature branch adds native Windows MediaPlayer playback (with optional mpv and legacy WMP fallbacks), bounded reconnect, UUID-aware refresh, persistent player settings, listening history, custom stations, tray/media keys, and **World Roaming**. The preview also includes 56 original genre-specific fallback album sleeves (28 categories, two colorways each). Try Tokyo Radio, New York Jazz, European Classical, 90s Hits or Night Around the World. See the [implementation and acceptance guide](docs/world-roaming/HANDOFF.md).
+The 2.0 source preview adds native Windows MediaPlayer playback (with optional mpv and legacy WMP fallbacks), bounded reconnect, UUID-aware refresh, persistent player settings, listening history, custom stations, tray/media keys, and **World Roaming**. The preview also includes 56 original genre-specific fallback album sleeves (28 categories, two colorways each). Try Tokyo Radio, New York Jazz, European Classical, 90s Hits or Night Around the World. See the [implementation and acceptance guide](docs/world-roaming/HANDOFF.md).
 
 **Build from source to try this preview.** The downloadable ZIP below is the previous stable release. Windows playback and visual acceptance must be verified before replacing it.
 
@@ -48,7 +48,7 @@ At 11:47 the DJ plays something you’ve never heard. You catch the bass line, h
 
 1. Download the [portable Windows build](dist/radioPod-Windows.zip), extract it and open **radioPod.exe**. The unsigned build targets Windows 10/11 x64 with .NET Framework 4.8 and Windows Media Player Legacy.
 2. Open **Search**, type **Groove Salad**, then choose an MP3 stream. Or open **Shuffle** for a new list of stations. Hover over a shortened name to read it in full.
-3. Press **F** when you hear something worth finding again. Right-click the case and choose **Hide to tray** to keep listening. A click on the tiny player in the notification area brings it back.
+3. Press **F** when you hear something worth finding again. Right-click the case and choose **Hide to tray** to keep listening. A click on the tiny player in the notification area brings it back. Choose **Quit** at the bottom of either right-click menu to dim the LCD, briefly show dark glass, and exit completely (Alt+F4 does the same).
 
 <p align="center">
   <img src="docs/styles.png" width="200" alt="Browse by genre">

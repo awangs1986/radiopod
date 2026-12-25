@@ -23,3 +23,9 @@ Reproduce:
 - All 28 embedded catalog genre keys (27 named + unclassified) map to the correct two colorways. The portable suite now passes 65 assertions plus the ICY checks.
 - Windows application and test runner cross-compiled again against .NET Framework 4.8/C# 5 with the embedded cover resource.
 - Actual Windows rendering and replacement of a fallback by downloaded album art remain untested on Windows. Artwork priority is explicit in `DrawFront`: real art first, genre sleeve second, prior station art if the resource fails.
+
+## LCD power-off follow-up
+- The application and Windows test runner compiled successfully as x64 PE executables with Roslyn C# 5 and Microsoft .NET Framework 4.8 reference assemblies.
+- Portable logic suite: **72 assertions passed**, including 7 new assertions for fade bounds, monotonic progression, fully dark frame, delayed ticks and minimum dark-frame hold, plus the existing ICY checks.
+- The WinForms animation, tray quit and actual process/audio shutdown on Windows are **NOT RUN**; the Windows acceptance checklist is in HANDOFF.md. The 420+180 ms timing is intentional and not a measured reproduction of the original iPod firmware.
+- The original stable binary ZIP remains unchanged; this build is a separate preview.

@@ -172,6 +172,7 @@ partial class Pod {
    try{int count=RadioCache.Refresh(CatalogFile,null);message=(chinese?"电台目录已下载，重启后生效：":"Directory downloaded. Restart to apply: ")+count;}
    catch(Exception ex){message=(chinese?"更新失败，原目录仍可用。":"Update failed; the existing directory is unchanged. ")+"\n"+ex.Message;}
    try{BeginInvoke(new Action(delegate{
+    if(PoweringOff||IsDisposed)return;
     catalogUpdating=false;item.Enabled=true;item.Text=L("更新电台");
     if(!automatic){if(Visible)MessageBox.Show(this,message,"radioPod");else tray.ShowBalloonTip(5000,"radioPod",message,ToolTipIcon.Info);}
    }));}catch(InvalidOperationException){}
@@ -197,6 +198,8 @@ partial class Pod {
    SaveSession();
   };
   options.Items.AddRange(new ToolStripItem[]{resumeItem,previous,next,copy,roam,refreshItem,autoItem,mediaItem});
+  // Quit is the last command in both the device and tray context menus.
+  options.Items.Add(new ToolStripSeparator());options.Items.Add(quitItem);
   options.Opening+=(s,e)=>{
    resumeItem.Text=L(active?"停止播放":"继续播放");resumeItem.Enabled=current>=0;
    previous.Text=L("上一电台");next.Text=L("下一电台");previous.Enabled=next.Enabled=current>=0;
@@ -223,6 +226,7 @@ partial class Pod {
   mediaRegistered=false;
  }
  protected override void WndProc(ref Message m){
+  if(m.Msg==0x0312&&PoweringOff)return;
   if(m.Msg==0x0312&&mediaRegistered&&current>=0){
    switch(m.WParam.ToInt32()){
     case 700:Toggle();return;

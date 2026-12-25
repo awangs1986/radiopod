@@ -73,7 +73,7 @@ partial class Pod {
     }
     if(wanted!=value)return;
     BeginInvoke(new Action(delegate{
-     if(song!=value||IsDisposed)return;
+     if(song!=value||IsDisposed||PoweringOff)return;
      try{
       using(var stream=new MemoryStream(jpeg))
       using(var img=Image.FromStream(stream)){
