@@ -21,7 +21,7 @@ partial class Pod {
  void UpdateSong(Icy.Song value){
   if(song==value)return;
   bool same=value!=null&&song!=null&&value.Raw==song.Raw;
-  song=value;tip.SetToolTip(this,"");
+  song=value;RecordSong(value);tip.SetToolTip(this,"");
   if(!same||art==null){
    wanted=value;
    if(art!=null){art.Dispose();art=null;}

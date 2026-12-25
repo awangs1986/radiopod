@@ -44,8 +44,8 @@ partial class Pod {
   tray.MouseClick+=(s,e)=>{if(e.Button==MouseButtons.Left)Reveal();};
   ContextMenuStrip=options;
   var visible=options.Items.Add("隐藏到托盘",null,(s,e)=>{if(Visible)Stow();else Reveal();});
-  var pin=new ToolStripMenuItem("始终置顶"){CheckOnClick=true};
-  var shade=new ToolStripMenuItem("深灰机身"){CheckOnClick=true};
+  var pin=new ToolStripMenuItem("始终置顶"){CheckOnClick=true,Checked=TopMost};
+  var shade=new ToolStripMenuItem("深灰机身"){CheckOnClick=true,Checked=dark};
   pin.Click+=(s,e)=>TopMost=pin.Checked;
   shade.Click+=(s,e)=>{dark=shade.Checked;Invalidate();};
   options.Items.Add(pin);options.Items.Add(shade);
