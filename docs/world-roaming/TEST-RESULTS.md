@@ -29,3 +29,12 @@ Reproduce:
 - Portable logic suite: **72 assertions passed**, including 7 new assertions for fade bounds, monotonic progression, fully dark frame, delayed ticks and minimum dark-frame hold, plus the existing ICY checks.
 - The WinForms animation, tray quit and actual process/audio shutdown on Windows are **NOT RUN**; the Windows acceptance checklist is in HANDOFF.md. The 420+180 ms timing is intentional and not a measured reproduction of the original iPod firmware.
 - The original stable binary ZIP remains unchanged; this build is a separate preview.
+
+## Single-executable preview distribution (Dec 26, 2026)
+
+- The prior cross-compiled LCD-power-off preview executable was extracted, **not recompiled**. The entire application `src/` tree, previous build command and the five input resources were identical to main e0ab9d6 before the packaging-only update. There are no new application code changes.
+- PE inspection: x64 Windows GUI managed assembly, 3,059,712 bytes. All five managed resources are byte-identical to the current inputs, including the 63,029-address station snapshot and the 56 fallback-cover bundle.
+- SHA-256: `7b07188b7d2e683f11e99ca6460961c88c4814001f57414fc57c2f2f9bebeedc`.
+- The single-EXE ZIP contains exactly `radioPod.exe`. `checks/verify_single_exe.py` verifies resources and packaging without executing the EXE; negative controls check a changed payload and unexpected ZIP sidecar.
+- The build command explicitly sets x64 and manifest resource names for future reproducibility. Rebuilding with the Windows compiler and launching from an otherwise empty directory on Windows are **NOT RUN** here. Existing Windows runtime and OS media dependencies remain; optional mpv is not bundled.
+- Previous stable `dist/radioPod-Windows.zip` unchanged.
