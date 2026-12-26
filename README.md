@@ -4,7 +4,7 @@
 
 **radioPod** is a lightweight, portable **internet radio player for Windows 10/11**, inspired by classic iPod, iPod mini and iPod nano designs. Discover live online radio from around the world with a nostalgic click wheel, a compact desktop interface, live song information and album art. The player requires no music-service login and has no embedded web browser.
 
-[**Download radioPod for Windows**](dist/radioPod-Windows.zip) · [简体中文](README.zh-CN.md) · [Quick start](#side-b--your-first-three-minutes) · [Controls](#the-click-wheel)
+[**Single-EXE 2.0 preview**](dist/radioPod-2.0-single-exe-preview.zip) · [Previous stable build](dist/radioPod-Windows.zip) · [简体中文](README.zh-CN.md) · [Quick start](#side-b--your-first-three-minutes) · [Controls](#the-click-wheel)
 
 <p align="center">
   <img src="docs/ipod.png" width="256" alt="radioPod in the full-size silver case">
@@ -18,7 +18,9 @@
 
 The 2.0 source preview adds native Windows MediaPlayer playback (with optional mpv and legacy WMP fallbacks), bounded reconnect, UUID-aware refresh, persistent player settings, listening history, custom stations, tray/media keys, and **World Roaming**. The preview also includes 56 original genre-specific fallback album sleeves (28 categories, two colorways each). Try Tokyo Radio, New York Jazz, European Classical, 90s Hits or Night Around the World. See the [implementation and acceptance guide](docs/world-roaming/HANDOFF.md).
 
-**Build from source to try this preview.** The downloadable ZIP below is the previous stable release. Windows playback and visual acceptance must be verified before replacing it.
+**[Download the single-EXE preview](dist/radioPod-2.0-single-exe-preview.zip).** Extract the archive and run the only file, `radioPod.exe`. All built-in stations, country/language indexes, localized labels, 56 fallback covers and the third-party notice are embedded. The three classic cases are drawn in code. No data folder, browser, companion DLL or bundled decoder is necessary for native playback. Windows 10/11 x64 with .NET Framework 4.8 and its media components is still required; optional user-provided mpv is not part of the single-file distribution. User settings, favorites and downloaded cache are mutable data stored in `%LOCALAPPDATA%\radioPod`, not resources next to the EXE.
+
+This is a source-preview distribution, not a replacement for the previous stable ZIP. Windows playback and visual acceptance remain pending.
 
 ## Original genre sleeves
 
@@ -112,7 +114,7 @@ Drag the case to move it, or use Shift-drag or the middle mouse button. **Graphi
 
 ### Build and refresh
 
-Run `build.cmd` in the repository root on Windows x64. The updated source can refresh its directory from the right-click menu, without rebuilding; the downloaded directory is applied on restart. It uses the .NET Framework compiler and embeds `stations.gz` and `browse.gz`. Run `radioPod.exe --smoke` in a writable test folder for a muted playback and UI check. It saves screenshots, a temporary profile and `report.txt` there, then closes after about one minute.
+Run `build.cmd` in the repository root on Windows x64. The updated source can refresh its directory from the right-click menu, without rebuilding; the downloaded directory is applied on restart. It uses the x64 .NET Framework compiler and embeds all five application resources. Run `python checks/verify_single_exe.py radioPod.exe --package dist/radioPod-2.0-single-exe-preview.zip` to verify resource bytes and create a ZIP with exactly one executable. Run `radioPod.exe --smoke` in a writable test folder for a muted playback and UI check. It saves screenshots, a temporary profile and `report.txt` there, then closes after about one minute.
 
 To refresh the directory, save a [Radio Browser API](https://docs.radio-browser.info/) response from `/json/stations/search?hidebroken=true&order=clickcount&reverse=true&limit=90000` as `stations.json`. Run `python catalog.py stations.json` with Python 3, then rebuild. The importer keeps non-HLS MP3, AAC, AAC+ and WMA streams and deduplicates resolved URLs.
 

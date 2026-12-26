@@ -4,7 +4,7 @@
 
 **radioPod** 是一款适用于 Windows 10/11 的轻量、免安装网络电台播放器，灵感来自经典 iPod、iPod mini 和 iPod nano。用滚轮搜索全球在线广播，在桌面上收听音乐、探索不同国家的电台，查看实时歌名、歌手和专辑封面。播放器无需登录音乐账号，也不依赖内嵌网页。
 
-[**下载 Windows 免安装版**](dist/radioPod-Windows.zip) · [English](README.md) · [操作指南](#滚轮与按键)
+[**下载 2.0 单 EXE 预览版**](dist/radioPod-2.0-single-exe-preview.zip) · [上一稳定版](dist/radioPod-Windows.zip) · [English](README.md) · [操作指南](#滚轮与按键)
 
 <p align="center">
   <img src="docs/mini-zh.png" width="214" alt="银色 mini 的中文主菜单">
@@ -18,7 +18,9 @@
 
 本次新增 Windows 原生 MediaPlayer 播放后端（可选 mpv、旧 WMP 兼容回退）、自动重连、基于 UUID 的在线目录更新、设置记忆、最近/常听电台、歌曲历史、自定义 URL、托盘及媒体键控制，以及 **环球漫游**（东京电台、纽约爵士、欧洲古典、90 年代金曲、当地深夜等）。同时增加 56 张原创音乐分类备用封面（28 类，每类两款配色）。详细使用和验收说明见 [开发交接文档](docs/world-roaming/HANDOFF.md)。
 
-**请先从源码构建体验新功能。** 当前下载 ZIP 仍是上一稳定版；Windows 播放与界面尚需实机验收后才能替换正式发布包。
+**[下载 2.0 单 EXE 预览版](dist/radioPod-2.0-single-exe-preview.zip)。** 解压后只有 `radioPod.exe`。电台目录、国家/语言索引、双语标签、56 张备用封面及第三方许可均内嵌；三套复古机身由代码绘制。原生播放不需旁置素材目录、浏览器、DLL 或外挂解码器，仍需 Windows 10/11 x64 的 .NET Framework 4.8 及系统媒体组件。可选 mpv 不随单文件版分发。收藏、设置和下载缓存属于可变数据，继续保存在 `%LOCALAPPDATA%\radioPod`，不会写入 EXE。
+
+本包为预览版，不替换上一稳定版；Windows 播放与界面尚待实机验收。
 
 ## 原创风格封面
 
@@ -113,6 +115,8 @@
 - **制作**　使用 C# WinForms、GDI+ 和 Windows 系统媒体组件，无内嵌浏览器，也不持续刷新动画。滚轮算法移植自 Tanner Villarete 的 [iPod.js](https://github.com/tvillarete/ipod-classic-js/tree/master/app/components/ClickWheel)，保留[原 MIT 许可](LICENSE.ipod-js)。本项目独立开发，与 Apple 无隶属关系。
 
 ### 构建与更新目录
+
+在 Windows 上执行 `build.cmd` 得到单一 x64 EXE。执行 `python checks/verify_single_exe.py radioPod.exe --package dist/radioPod-2.0-single-exe-preview.zip` 核对内嵌资源并生成仅含该 EXE 的压缩包。
 
 在 Windows x64 上运行仓库根目录的 `build.cmd`，脚本会调用 .NET Framework 编译器，把 `stations.gz` 和 `browse.gz` 嵌入程序。在可写的测试目录里运行 `radioPod.exe --smoke` 可静音检查界面和播放，约一分钟后自动退出。截图、独立测试配置和 `report.txt` 会保存在该目录。
 
